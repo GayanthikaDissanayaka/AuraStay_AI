@@ -1,7 +1,13 @@
+import * as Google from "expo-auth-session/providers/google";
 import { useRouter } from "expo-router";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
-import React, { useState } from "react";
+import * as WebBrowser from "expo-web-browser";
+import {
+  GoogleAuthProvider,
+  signInWithCredential,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
+import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
+import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -14,11 +20,67 @@ import {
 } from "react-native";
 import { auth, db } from "../firebase/firebase";
 
+WebBrowser.maybeCompleteAuthSession();
+
+// Replace these with the OAuth client IDs from Google Cloud Console
+const GOOGLE_WEB_CLIENT_ID = "343826891881-d9bfjmsslaq8rf67hqu8eganj54j1i7h.apps.googleusercontent.com";
+const GOOGLE_IOS_CLIENT_ID = "YOUR_IOS_CLIENT_ID.apps.googleusercontent.com";
+const GOOGLE_ANDROID_CLIENT_ID = "keytool -keystore path-to-debug-or-production-keystore -list -v";
+
 export default function LoginScreen() {
   const router = useRouter();
   const [emailOrPhone, setEmailOrPhone] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  const [request, response, promptAsync] = Google.useAuthRequest({
+    clientId: GOOGLE_WEB_CLIENT_ID,
+    iosClientId: GOOGLE_IOS_CLIENT_ID,
+    androidClientId: GOOGLE_ANDROID_CLIENT_ID,
+  });
+
+  useEffect(() => {
+    console.log("Google auth request:", request);
+  }, [request]);
+
+  useEffect(() => {
+    if (response?.type === "success") {
+      const { id_token } = response.params;
+      const credential = GoogleAuthProvider.credential(id_token);
+
+      setGoogleLoading(true);
+
+      signInWithCredential(auth, credential)
+        .then(async (userCredential) => {
+          const user = userCredential.user;
+
+          const userRef = doc(db, "users", user.uid);
+          const existing = await getDoc(userRef);
+
+          if (!existing.exists()) {
+            await setDoc(userRef, {
+              fullName: user.displayName ?? "",
+              email: user.email ?? "",
+              phoneNumber: "",
+              createdAt: serverTimestamp(),
+              role: "user",
+            });
+          }
+
+          router.replace("/home");
+        })
+        .catch((error) => {
+          console.error("Google sign-in error:", error);
+          Alert.alert("Google sign-in failed", error.message);
+        })
+        .finally(() => {
+          setGoogleLoading(false);
+        });
+    } else if (response?.type === "error") {
+      Alert.alert("Google sign-in failed", "Please try again.");
+    }
+  }, [response]);
 
   const handleLogin = async () => {
     if (!emailOrPhone || !password) {
@@ -29,36 +91,31 @@ export default function LoginScreen() {
     setLoading(true);
 
     try {
-      // Check if input is email
       const isEmail = emailOrPhone.includes("@");
-      
+
       if (!isEmail) {
         Alert.alert("Error", "Please enter a valid email address");
         setLoading(false);
         return;
       }
 
-      // Sign in with Firebase Authentication
       const userCredential = await signInWithEmailAndPassword(auth, emailOrPhone, password);
       const user = userCredential.user;
 
-      // Get user data from Firestore
       const userDoc = await getDoc(doc(db, "users", user.uid));
-      
+
       if (userDoc.exists()) {
         const userData = userDoc.data();
         Alert.alert("Login Successful", `Welcome back, ${userData.fullName || "Guest"}!`);
       } else {
         Alert.alert("Login Successful", "Welcome back!");
       }
-      
-      // Navigate to home screen for ALL users (including admins)
+
       router.replace("/home");
-      
+
     } catch (error: any) {
       console.error("Login error:", error);
-      
-      // Handle specific Firebase errors with user-friendly messages
+
       switch (error.code) {
         case "auth/user-not-found":
           Alert.alert("Login Failed", "No account found with this email. Please sign up first.");
@@ -84,7 +141,7 @@ export default function LoginScreen() {
   };
 
   const handleGoogleLogin = () => {
-    Alert.alert("Google Login", "Google authentication coming soon!");
+    promptAsync();
   };
 
   const handleGuestLogin = () => {
@@ -132,8 +189,8 @@ export default function LoginScreen() {
             editable={!loading}
           />
 
-          <TouchableOpacity 
-            style={styles.loginButton} 
+          <TouchableOpacity
+            style={styles.loginButton}
             onPress={handleLogin}
             disabled={loading}
           >
@@ -157,9 +214,13 @@ export default function LoginScreen() {
           <TouchableOpacity
             style={styles.socialButton}
             onPress={handleGoogleLogin}
-            disabled={loading}
+            disabled={loading || googleLoading || !request}
           >
-            <Text style={styles.socialButtonText}>Continue with Google</Text>
+            {googleLoading ? (
+              <ActivityIndicator color="#374151" />
+            ) : (
+              <Text style={styles.socialButtonText}>Continue with Google</Text>
+            )}
           </TouchableOpacity>
 
           <TouchableOpacity

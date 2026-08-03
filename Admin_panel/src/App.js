@@ -14,6 +14,12 @@ import Housekeeping from "./pages/Housekeeping";
 import Chatbot from "./pages/Chatbot";
 import Facilities from "./pages/Facilities";
 import Analytics from "./pages/Analytics";
+import Frontdeskdas from "./pages/Frontdeskdas";
+import Housekeepingdash from "./pages/Housekeepingdash";
+import Maintaindash from "./pages/Maintaindash";
+import Restaurantdash from "./pages/Restaurantdash";
+import MenuManagement from "./pages/MenuManagement";
+import OrderManagement from "./pages/OrderManagement";
 
 function App() {
   return (
@@ -23,6 +29,25 @@ function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/signup" element={<Signup />} />
       <Route path="/dashboard" element={<Dashboard />} />
+
+      {/* Front Desk Manager Dashboard */}
+      <Route path="/frontdeskdas" element={<Frontdeskdas />} />
+
+      {/* Housekeeping Supervisor Dashboard */}
+      <Route path="/housekeeping" element={<Housekeepingdash />} />
+
+      {/* Maintenance Supervisor Dashboard */}
+      <Route path="/maintenance" element={<Maintaindash />} />
+
+      {/* Restaurant Manager Dashboard */}
+      <Route path="/restaurant" element={<Restaurantdash />} />
+
+      {/* Restaurant Menu Management */}
+      <Route path="/menumanagement" element={<MenuManagement />} />
+
+      {/* Order Management */}
+      <Route path="/ordermanagement" element={<OrderManagement />} />
+
 
       {/* Admin Panel with Nested Routes */}
       <Route path="/admin" element={<Admin />}>

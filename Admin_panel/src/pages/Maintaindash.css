@@ -1,0 +1,835 @@
+/* ===== Maintenance Ops — Control Board ===== */
+/* Light theme, fully responsive, tab-based navigation */
+/* Sidebar reduced to 190px, equipment cards enhanced for clarity */
+
+/* ---- Reset & base ---- */
+html, body, #root {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  place-items: unset !important;
+}
+
+.mnt-app {
+  width: 100%;
+  height: 100vh;
+  display: block;
+  overflow: hidden;
+  --bg: #f5f7fa;
+  --bg-alt: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f0f2f5;
+  --border: #e2e6ea;
+  --border-light: #d0d5db;
+  --text: #1a1f26;
+  --text-dim: #5b6572;
+  --text-faint: #8b95a1;
+  --amber: #c67c11;
+  --amber-dim: rgba(198,124,17,0.12);
+  --red: #c8493a;
+  --red-dim: rgba(200,73,58,0.10);
+  --green: #2d8f63;
+  --green-dim: rgba(45,143,99,0.10);
+  --blue: #2f6fa8;
+  --blue-dim: rgba(47,111,168,0.10);
+  --radius: 4px;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+.mnt-app * { box-sizing: border-box; margin: 0; padding: 0; }
+.mnt-app ::selection { background: var(--amber-dim); color: var(--amber); }
+.mnt-app ::-webkit-scrollbar { width: 8px; height: 8px; }
+.mnt-app ::-webkit-scrollbar-track { background: var(--bg-alt); }
+.mnt-app ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+
+.mnt-app h1, .mnt-app h2, .mnt-app h3, .mnt-app .mono-head {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.mnt-app .mono { font-family: 'IBM Plex Mono', monospace; }
+
+/* ---- Layout ---- */
+.mnt-app .app {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+.mnt-app .sidebar {
+  background: var(--bg-alt);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+}
+.mnt-app .brand {
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mnt-app .brand__mark {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--amber);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--amber);
+  flex: none;
+}
+.mnt-app .brand__mark svg { width: 14px; height: 14px; }
+.mnt-app .brand__text h1 { font-size: 13px; color: var(--text); line-height: 1.1; }
+.mnt-app .brand__text span {
+  font-size: 8.5px;
+  color: var(--text-faint);
+  letter-spacing: .14em;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.mnt-app nav.navlist {
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.mnt-app .nav__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px;
+  border-radius: var(--radius);
+  color: var(--text-dim);
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.mnt-app .nav__item svg { width: 14px; height: 14px; flex: none; opacity: .85; }
+.mnt-app .nav__item:hover { background: var(--panel); color: var(--text); }
+.mnt-app .nav__item.active {
+  background: var(--amber-dim);
+  color: var(--amber);
+  border-color: rgba(240,169,59,.3);
+}
+.mnt-app .nav__item .count {
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  background: var(--panel-2);
+  color: var(--text-faint);
+  padding: 0 5px;
+  border-radius: 8px;
+}
+.mnt-app .nav__item.active .count {
+  background: rgba(240,169,59,.2);
+  color: var(--amber);
+}
+.mnt-app .sidebar__foot {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 9.5px;
+  color: var(--text-faint);
+  font-family: 'IBM Plex Mono', monospace;
+  line-height: 1.6;
+}
+.mnt-app .sidebar__foot .dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-right: 5px;
+  box-shadow: 0 0 5px var(--green);
+}
+
+/* ---- Main area (scroll) ---- */
+.mnt-app .main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* ---- Top bar (with improved heading clarity) ---- */
+.mnt-app .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.mnt-app .topbar h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  /* Prevent truncation */
+  white-space: nowrap;
+}
+
+.mnt-app .topbar__sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-dim);
+  font-family: 'IBM Plex Mono', monospace;
+  margin-top: 2px;
+}
+
+.mnt-app .stats {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.mnt-app .stat {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  text-align: center;
+  min-width: 76px;
+}
+.mnt-app .stat b {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  line-height: 1.1;
+}
+.mnt-app .stat span {
+  font-size: 9px;
+  color: var(--text-faint);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.mnt-app .stat.warn b { color: var(--red); }
+.mnt-app .stat.info b { color: var(--blue); }
+.mnt-app .stat.ok b { color: var(--green); }
+.mnt-app .stat.amb b { color: var(--amber); }
+
+.mnt-app .topbtns { display: flex; gap: 8px; }
+
+/* ---- Content ---- */
+.mnt-app .content {
+  padding: 24px 28px 60px;
+  flex: 1;
+}
+.mnt-app .tab-panel { animation: mnt-fade .25s ease; }
+@keyframes mnt-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mnt-app .section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.mnt-app .section-head h3 {
+  font-size: 13px;
+  color: var(--text-dim);
+  letter-spacing: .08em;
+}
+.mnt-app .section-head .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---- Buttons & badges ---- */
+.mnt-app .btn {
+  border: 1px solid var(--border-light);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .15s;
+  font-family: 'Inter', sans-serif;
+}
+.mnt-app .btn:hover { border-color: var(--text-dim); background: var(--panel); }
+.mnt-app .btn--primary {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #1a1206;
+  font-weight: 600;
+}
+.mnt-app .btn--primary:hover { background: #f7b656; }
+.mnt-app .btn--ghost { background: transparent; border-color: transparent; }
+.mnt-app .btn--ghost:hover { background: var(--panel-2); border-color: var(--border-light); }
+.mnt-app .btn--sm { padding: 4px 10px; font-size: 11px; }
+
+.mnt-app .badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  font-family: 'IBM Plex Mono', monospace;
+  border: 1px solid transparent;
+}
+.mnt-app .badge--low { color: var(--blue); background: var(--blue-dim); border-color: rgba(91,155,216,.3); }
+.mnt-app .badge--medium { color: var(--amber); background: var(--amber-dim); border-color: rgba(240,169,59,.3); }
+.mnt-app .badge--high { color: #cc5f4b; background: rgba(226,84,61,.10); border-color: rgba(226,84,61,.3); }
+.mnt-app .badge--emergency { color: #fff; background: var(--red); border-color: var(--red); }
+.mnt-app .badge--operational { color: var(--green); background: var(--green-dim); border-color: rgba(79,174,124,.3); }
+.mnt-app .badge--attention { color: var(--amber); background: var(--amber-dim); border-color: rgba(240,169,59,.3); }
+.mnt-app .badge--down { color: #cc5f4b; background: var(--red-dim); border-color: rgba(226,84,61,.3); }
+.mnt-app .badge--elapsed { color: var(--text-faint); background: var(--panel-2); border-color: var(--border-light); }
+
+/* ---- Tickets (Requests) ---- */
+.mnt-app .ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+.mnt-app .ticket {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 18px 12px;
+  transition: box-shadow .15s;
+}
+.mnt-app .ticket:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.mnt-app .ticket__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.mnt-app .ticket__id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+.mnt-app .ticket__title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 4px 0 6px;
+  color: var(--text);
+}
+.mnt-app .ticket__meta {
+  font-size: 12px;
+  color: var(--text-dim);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 10px;
+}
+.mnt-app .ticket__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mnt-app .ticket__meta svg { width: 13px; height: 13px; opacity: .7; }
+
+.mnt-app .stamp {
+  transform: rotate(-4deg);
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.mnt-app .stamp--low { color: var(--blue); }
+.mnt-app .stamp--medium { color: var(--amber); }
+.mnt-app .stamp--high { color: #cc5f4b; }
+.mnt-app .stamp--emergency { color: var(--red); animation: mnt-pulse 1.6s infinite; }
+@keyframes mnt-pulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
+
+.mnt-app .stepper {
+  display: flex;
+  align-items: center;
+  margin: 14px 0 12px;
+}
+.mnt-app .stepper__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.mnt-app .stepper__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-light);
+  border: 2px solid var(--border-light);
+  z-index: 1;
+}
+.mnt-app .stepper__node.done .stepper__dot {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+.mnt-app .stepper__node.current .stepper__dot {
+  background: var(--bg);
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-dim);
+}
+.mnt-app .stepper__label {
+  font-size: 8px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-top: 5px;
+  font-family: 'IBM Plex Mono', monospace;
+  text-align: center;
+}
+.mnt-app .stepper__node.done .stepper__label,
+.mnt-app .stepper__node.current .stepper__label { color: var(--amber); }
+.mnt-app .stepper__line {
+  position: absolute;
+  top: 4px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border-light);
+  z-index: 0;
+}
+.mnt-app .stepper__node.done .stepper__line { background: var(--amber); }
+.mnt-app .stepper__node:first-child .stepper__line { display: none; }
+
+.mnt-app .ticket__row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0 8px;
+}
+.mnt-app .ticket__row select {
+  flex: 1;
+  background: var(--panel-2);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  outline: none;
+}
+.mnt-app .ticket__row select:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-dim);
+}
+.mnt-app .ticket__actions {
+  display: flex;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-light);
+  flex-wrap: wrap;
+}
+
+/* ===================== */
+/* ===== EQUIPMENT (enhanced for clarity) ===== */
+/* ===================== */
+.mnt-app .chipbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.mnt-app .chip {
+  border: 1px solid var(--border-light);
+  padding: 8px 18px;          /* more padding */
+  border-radius: 20px;
+  font-size: 13px;           /* larger */
+  font-weight: 500;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-family: 'Inter', sans-serif; /* easier to read */
+  background: var(--panel);
+  transition: all .15s;
+}
+.mnt-app .chip.active {
+  background: var(--amber-dim);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.mnt-app .equip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* slightly wider */
+  gap: 20px;                /* more gap */
+}
+.mnt-app .equip-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;            /* more padding */
+  display: flex;
+  gap: 18px;               /* more gap */
+  align-items: center;
+  transition: box-shadow .15s;
+}
+.mnt-app .equip-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* dial – slightly larger */
+.mnt-app .dial {
+  width: 64px;              /* increased from 56px */
+  height: 64px;
+  border-radius: 50%;
+  flex: none;
+  background: conic-gradient(var(--dial-color) calc(var(--pct)*1%), var(--border) 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.mnt-app .dial::before {
+  content: "";
+  position: absolute;
+  width: 48px;             /* inner circle bigger */
+  height: 48px;
+  border-radius: 50%;
+  background: var(--panel);
+}
+.mnt-app .dial span {
+  position: relative;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;         /* larger text */
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* equipment body – bigger text */
+.mnt-app .equip-body {
+  flex: 1;
+  min-width: 0;
+}
+.mnt-app .equip-body h4 {
+  font-size: 16px;         /* was 14px */
+  font-weight: 600;
+  margin-bottom: 2px;
+  color: var(--text);
+}
+.mnt-app .equip-body .sub {
+  font-size: 12px;         /* was 11px */
+  color: var(--text-faint);
+  margin-bottom: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.mnt-app .equip-meta {
+  font-size: 13px;         /* was 11px */
+  color: var(--text-dim);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+.mnt-app .equip-meta b {
+  color: var(--text);
+  font-weight: 600;
+}
+.mnt-app .equip-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* ---- Preventive ---- */
+.mnt-app .two-col {
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 20px;
+}
+@media (max-width:1100px) { .mnt-app .two-col { grid-template-columns: 1fr; } }
+.mnt-app .panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.mnt-app .panel h3 {
+  font-size: 13px;
+  color: var(--text-dim);
+  letter-spacing: .08em;
+  margin-bottom: 14px;
+}
+.mnt-app .sched-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.mnt-app .sched-item:last-child { border-bottom: none; }
+.mnt-app .sched-item .l h5 { font-size: 13px; font-weight: 600; }
+.mnt-app .sched-item .l p {
+  font-size: 10.5px;
+  color: var(--text-faint);
+  font-family: 'IBM Plex Mono', monospace;
+  margin-top: 2px;
+}
+.mnt-app .sched-item .r {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.mnt-app table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mnt-app thead th {
+  text-align: left;
+  font-size: 10px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-light);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+}
+.mnt-app tbody td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+  vertical-align: middle;
+}
+.mnt-app tbody tr:hover { background: var(--panel-2); }
+.mnt-app tbody td.strong { color: var(--text); font-weight: 500; }
+.mnt-app td.mono, .mnt-app th.mono { font-family: 'IBM Plex Mono', monospace; }
+.mnt-app .health-bar {
+  width: 70px;
+  height: 6px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.mnt-app .health-bar i { display: block; height: 100%; }
+
+/* ---- Emergency ---- */
+.mnt-app .emg-banner {
+  border: 1px solid rgba(226,84,61,.4);
+  background: var(--red-dim);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.mnt-app .emg-banner .pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  flex: none;
+  box-shadow: 0 0 0 0 rgba(226,84,61,.6);
+  animation: mnt-ring 1.6s infinite;
+}
+@keyframes mnt-ring {
+  0% { box-shadow: 0 0 0 0 rgba(226,84,61,.55); }
+  70% { box-shadow: 0 0 0 9px rgba(226,84,61,0); }
+  100% { box-shadow: 0 0 0 0 rgba(226,84,61,0); }
+}
+.mnt-app .emg-banner b {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: .04em;
+  font-size: 13px;
+  color: #cc5f4b;
+}
+.mnt-app .emg-banner span {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.mnt-app .emg-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.mnt-app .emg-card h4 { font-size: 14px; margin-bottom: 4px; }
+.mnt-app .emg-card p { font-size: 12px; color: var(--text-dim); }
+.mnt-app .emg-timer {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #cc5f4b;
+  background: var(--red-dim);
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* ---- Team ---- */
+.mnt-app .team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.mnt-app .team-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+.mnt-app .team-card .avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--amber-dim);
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  font-size: 20px;
+  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.mnt-app .team-card h4 { font-size: 14px; }
+.mnt-app .team-card .role {
+  font-size: 11px;
+  color: var(--text-faint);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ---- Toast ---- */
+.mnt-app .toast-wrap {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mnt-app .toast {
+  background: var(--panel);
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--green);
+  padding: 11px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  animation: mnt-slidein .2s ease;
+  min-width: 220px;
+}
+@keyframes mnt-slidein {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .mnt-app .app {
+    grid-template-columns: 1fr;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .mnt-app .sidebar {
+    position: sticky;
+    top: 0;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    z-index: 30;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .mnt-app .brand {
+    border-right: 1px solid var(--border);
+    border-bottom: none;
+    flex: none;
+    padding: 12px 14px;
+  }
+  .mnt-app nav.navlist {
+    flex-direction: row;
+    padding: 8px 4px;
+    flex: none;
+  }
+  .mnt-app .nav__item {
+    flex-direction: column;
+    font-size: 9px;
+    gap: 2px;
+    padding: 6px 8px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .mnt-app .nav__item .count { margin-left: 0; }
+  .mnt-app .sidebar__foot { display: none; }
+  .mnt-app .main { height: calc(100vh - 70px); }
+  .mnt-app .topbar {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .mnt-app .topbar h2 {
+    font-size: 18px; /* slightly smaller on mobile */
+    white-space: normal; /* allow wrap if needed */
+  }
+  .mnt-app .stats { margin-left: 0; }
+  .mnt-app .topbtns { justify-content: flex-start; }
+  .mnt-app .content { padding: 16px; }
+  .mnt-app .ticket-grid,
+  .mnt-app .equip-grid,
+  .mnt-app .team-grid { grid-template-columns: 1fr; }
+  /* equipment adjustments for mobile */
+  .mnt-app .equip-card {
+    padding: 16px;
+    gap: 14px;
+  }
+  .mnt-app .dial {
+    width: 56px;
+    height: 56px;
+  }
+  .mnt-app .dial::before {
+    width: 42px;
+    height: 42px;
+  }
+  .mnt-app .dial span { font-size: 12px; }
+  .mnt-app .equip-body h4 { font-size: 15px; }
+  .mnt-app .equip-meta { font-size: 12px; }
+}
+@media (max-width: 480px) {
+  .mnt-app .ticket__top { flex-wrap: wrap; }
+  .mnt-app .stamp { font-size: 10px; padding: 1px 8px; }
+  .mnt-app .equip-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mnt-app * { animation: none !important; transition: none !important; }
+}

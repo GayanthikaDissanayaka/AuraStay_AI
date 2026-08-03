@@ -1,9 +1,8 @@
 import { router } from 'expo-router';
-import { addDoc, collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Dimensions,
   FlatList,
   Image,
@@ -11,7 +10,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  View
+  View,
 } from 'react-native';
 import { db } from '../firebase/firebase';
 
@@ -21,65 +20,22 @@ interface Hotel {
   id: string;
   name: string;
   location: string;
-  price: number;
+  price: number;          // we'll compute this
+  minPrice?: number;
+  maxPrice?: number;
   rating: number;
   image: string;
   description: string;
   amenities?: string[];
+  city?: string;
+  country?: string;
+  images?: string[];      // array of photo URLs
 }
-
-const newHotels = [
-  {
-    name: "Manthally Cabanas - Superior King Room",
-    location: "Hikkaduwa",
-    price: 12000,
-    rating: 4.6,
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500",
-    description: "A cozy superior king cabana retreat close to Hikkaduwa's beaches, blending comfort with coastal charm.",
-    amenities: ["Free WiFi", "Air Conditioning", "Breakfast Included", "Pool Access"],
-  },
-  {
-    name: "Leafy Cave Luxury Cabana",
-    location: "Wellawaya",
-    price: 15000,
-    rating: 4.8,
-    image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=500",
-    description: "A unique luxury cabana nestled in nature near Wellawaya, offering privacy and scenic forest views.",
-    amenities: ["Free WiFi", "Nature View", "Private Deck", "Breakfast Included"],
-  },
-  {
-    name: "Greenacres Leisure Resort",
-    location: "Kandy",
-    price: 18000,
-    rating: 4.5,
-    image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=500",
-    description: "A leisure resort in the heart of Kandy offering relaxation, greenery, and easy access to the city.",
-    amenities: ["Free WiFi", "Swimming Pool", "Restaurant", "Parking"],
-  },
-  {
-    name: "Forest View Cabana Resort",
-    location: "Haputhale",
-    price: 14000,
-    rating: 4.7,
-    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500",
-    description: "Perched with sweeping forest views in Haputhale, ideal for travelers seeking cool climate and tranquility.",
-    amenities: ["Mountain View", "Free WiFi", "Bonfire Area", "Breakfast Included"],
-  },
-  {
-    name: "Sudagala Jungle Glamping",
-    location: "Kuruvita",
-    price: 10000,
-    rating: 4.4,
-    image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=500",
-    description: "An immersive jungle glamping experience in Kuruvita, combining adventure with comfortable outdoor stays.",
-    amenities: ["Jungle View", "Camping Setup", "Guided Tours", "Bonfire Area"],
-  },
-];
 
 export default function BrowseHotelScreen() {
   const [hotels, setHotels] = useState<Hotel[]>([]);
   const [loading, setLoading] = useState(true);
-  const [seeding, setSeeding] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
@@ -88,45 +44,75 @@ export default function BrowseHotelScreen() {
 
   const fetchHotels = async () => {
     try {
-      console.log('Fetching hotels from Firebase...');
+      setLoading(true);
+      setError(null);
+      console.log('🔍 Fetching hotels...');
+
       const hotelsCollection = collection(db, 'hotels');
       const hotelSnapshot = await getDocs(hotelsCollection);
-      console.log('Number of hotels found:', hotelSnapshot.size);
 
-      const hotelList = hotelSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      })) as Hotel[];
+      if (hotelSnapshot.empty) {
+        console.log('⚠️ No hotels found in Firestore.');
+        setHotels([]);
+        setLoading(false);
+        return;
+      }
 
-      console.log('Hotels loaded:', hotelList);
+      console.log(`✅ Found ${hotelSnapshot.size} hotels.`);
+
+      // Map documents to Hotel objects with computed price
+      const hotelList: Hotel[] = hotelSnapshot.docs.map((doc) => {
+        const data = doc.data();
+
+        // Compute a representative price (use minPrice if available, else fallback)
+        const minPrice = Number(data.minPrice) || 0;
+        const maxPrice = Number(data.maxPrice) || 0;
+        const price = maxPrice > 0 ? (minPrice + maxPrice) / 2 : minPrice;
+
+        // Get primary image: use 'image' field, or first from 'images' array, or fallback
+        let image = data.image || '';
+        if (!image && data.images && data.images.length > 0) {
+          image = data.images[0];
+        }
+        if (!image) {
+          image = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500';
+        }
+
+        // Build location string
+        const location = data.location || `${data.city || ''}, ${data.country || ''}`.trim() || 'Unknown location';
+
+        return {
+          id: doc.id,
+          name: data.name || 'Unnamed Hotel',
+          location: location,
+          price: price,
+          minPrice: minPrice,
+          maxPrice: maxPrice,
+          rating: data.rating || 0,
+          image: image,
+          description: data.description || 'No description available.',
+          amenities: data.amenities || [],
+          city: data.city || '',
+          country: data.country || '',
+          images: data.images || [],
+        };
+      });
+
       setHotels(hotelList);
-    } catch (error) {
-      console.error('Error fetching hotels:', error);
+      console.log('✅ Hotels loaded:', hotelList.length);
+    } catch (error: any) {
+      console.error('❌ Error fetching hotels:', error);
+      setError(error.message || 'Failed to load hotels.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleAddHotels = async () => {
-    setSeeding(true);
-    try {
-      for (const hotel of newHotels) {
-        await addDoc(collection(db, 'hotels'), hotel);
-        console.log(`Added: ${hotel.name}`);
-      }
-      Alert.alert('Success', 'All 5 hotels added!');
-      fetchHotels();
-    } catch (error) {
-      console.error('Error adding hotels:', error);
-      Alert.alert('Error', 'Failed to add hotels. Check console.');
-    } finally {
-      setSeeding(false);
-    }
-  };
-
-  const filteredHotels = hotels.filter(hotel =>
-    hotel.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    hotel.location?.toLowerCase().includes(searchQuery.toLowerCase())
+  // Search filter
+  const filteredHotels = hotels.filter(
+    (hotel) =>
+      hotel.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      hotel.location?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const handleHotelPress = (hotel: Hotel) => {
@@ -139,19 +125,15 @@ export default function BrowseHotelScreen() {
       onPress={() => handleHotelPress(item)}
       activeOpacity={0.9}
     >
-      <Image
-        source={{ uri: item.image || 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500' }}
-        style={styles.hotelImage}
-      />
+      <Image source={{ uri: item.image }} style={styles.hotelImage} />
+
       <View style={styles.hotelInfo}>
-        <Text style={styles.hotelName}>{item.name || 'Hotel Name'}</Text>
-        <Text style={styles.hotelLocation}>📍 {item.location || 'Unknown Location'}</Text>
-        <View style={styles.ratingContainer}>
-          <Text style={styles.rating}>⭐ {item.rating || 4.5} / 5</Text>
-        </View>
-        <Text style={styles.hotelPrice}>${item.price || 0}/night</Text>
+        <Text style={styles.hotelName}>{item.name}</Text>
+        <Text style={styles.hotelLocation}>📍 {item.location}</Text>
+        <Text style={styles.rating}>⭐ {item.rating.toFixed(1)} / 5</Text>
+        <Text style={styles.hotelPrice}>LKR {item.price.toFixed(0)} / night</Text>
         <Text style={styles.hotelDescription} numberOfLines={2}>
-          {item.description || 'Luxury hotel with premium amenities and excellent service.'}
+          {item.description}
         </Text>
         <View style={styles.bookButton}>
           <Text style={styles.bookButtonText}>View Details →</Text>
@@ -160,6 +142,7 @@ export default function BrowseHotelScreen() {
     </TouchableOpacity>
   );
 
+  // --- Loading State ---
   if (loading) {
     return (
       <View style={styles.centerContainer}>
@@ -169,6 +152,19 @@ export default function BrowseHotelScreen() {
     );
   }
 
+  // --- Error State ---
+  if (error) {
+    return (
+      <View style={styles.centerContainer}>
+        <Text style={styles.errorText}>❌ {error}</Text>
+        <TouchableOpacity onPress={fetchHotels} style={styles.retryButton}>
+          <Text style={styles.retryButtonText}>Retry</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
+  // --- Main Render ---
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -181,30 +177,20 @@ export default function BrowseHotelScreen() {
       <View style={styles.searchContainer}>
         <TextInput
           style={styles.searchInput}
-          placeholder="Search by hotel name or location..."
+          placeholder="Search hotel or location..."
           placeholderTextColor="#999"
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
       </View>
 
-      {/* Temporary seed button — remove after running once */}
-      <TouchableOpacity
-        style={styles.seedButton}
-        onPress={handleAddHotels}
-        disabled={seeding}
-      >
-        <Text style={styles.seedButtonText}>
-          {seeding ? 'Adding Hotels...' : 'Add 5 New Hotels (run once)'}
-        </Text>
-      </TouchableOpacity>
-
       {filteredHotels.length === 0 ? (
         <View style={styles.centerContainer}>
-          <Text style={styles.noHotelsText}>No hotels found</Text>
-          <TouchableOpacity style={styles.refreshButton} onPress={fetchHotels}>
-            <Text style={styles.refreshButtonText}>Refresh</Text>
-          </TouchableOpacity>
+          <Text style={styles.noHotelsText}>
+            {searchQuery.trim().length > 0
+              ? 'No hotels match your search.'
+              : 'No hotels available yet.'}
+          </Text>
         </View>
       ) : (
         <FlatList
@@ -228,6 +214,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 20,
   },
   header: {
     flexDirection: 'row',
@@ -253,8 +240,6 @@ const styles = StyleSheet.create({
   searchContainer: {
     padding: 15,
     backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
   },
   searchInput: {
     backgroundColor: '#f0f0f0',
@@ -262,19 +247,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     fontSize: 16,
-  },
-  seedButton: {
-    backgroundColor: '#f59e0b',
-    marginHorizontal: 15,
-    marginBottom: 10,
-    paddingVertical: 12,
-    borderRadius: 10,
-    alignItems: 'center',
-  },
-  seedButtonText: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: '600',
   },
   listContainer: {
     padding: 15,
@@ -284,10 +256,6 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     marginBottom: 20,
     overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
     elevation: 3,
   },
   hotelImage: {
@@ -301,64 +269,61 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: 'bold',
     color: '#333',
-    marginBottom: 5,
   },
   hotelLocation: {
     fontSize: 14,
     color: '#666',
-    marginBottom: 8,
-  },
-  ratingContainer: {
-    marginBottom: 8,
+    marginTop: 5,
   },
   rating: {
-    fontSize: 14,
+    marginTop: 8,
     color: '#f59e0b',
   },
   hotelPrice: {
     fontSize: 18,
     fontWeight: 'bold',
     color: '#667eea',
-    marginBottom: 8,
+    marginTop: 8,
   },
   hotelDescription: {
-    fontSize: 14,
+    marginTop: 8,
     color: '#777',
     lineHeight: 20,
-    marginBottom: 12,
   },
   bookButton: {
+    marginTop: 12,
     backgroundColor: '#667eea',
-    paddingVertical: 10,
-    paddingHorizontal: 15,
-    borderRadius: 8,
+    padding: 12,
+    borderRadius: 10,
     alignItems: 'center',
-    marginTop: 5,
   },
   bookButtonText: {
     color: '#fff',
-    fontSize: 14,
     fontWeight: '600',
   },
   loadingText: {
     marginTop: 10,
-    fontSize: 16,
     color: '#666',
   },
   noHotelsText: {
     fontSize: 18,
     color: '#999',
+    textAlign: 'center',
+  },
+  errorText: {
+    fontSize: 16,
+    color: 'red',
+    textAlign: 'center',
     marginBottom: 20,
   },
-  refreshButton: {
+  retryButton: {
     backgroundColor: '#667eea',
     paddingHorizontal: 30,
     paddingVertical: 12,
-    borderRadius: 25,
+    borderRadius: 10,
   },
-  refreshButtonText: {
+  retryButtonText: {
     color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 'bold',
   },
 });

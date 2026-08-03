@@ -1,0 +1,131 @@
+transport_id,transport_type,provider,location,latitude,longitude,operating_hours,estimated_cost_lkr,booking_required
+TRN0001,Car Rental,Local Car Rental Agency,Colombo,6.92026,79.86391,05:00-22:00,9102,True
+TRN0002,Bus Station,Sri Lanka Transport Board (SLTB),Colombo,6.92293,79.84895,05:00-22:00,314,False
+TRN0003,Taxi Service,Local Taxi Operator,Colombo,6.93962,79.8503,24 Hours,2977,False
+TRN0004,Boat Service,Local Boat Operator,Negombo,7.22181,79.83418,05:00-22:00,3144,True
+TRN0005,Bus Station,Sri Lanka Transport Board (SLTB),Negombo,7.19885,79.83706,05:00-22:00,220,False
+TRN0006,Train Station,Sri Lanka Railways,Negombo,7.21949,79.84277,05:00-22:00,5060,False
+TRN0007,Taxi Service,Local Taxi Operator,Negombo,7.2175,79.84056,24 Hours,5194,False
+TRN0008,Taxi Service,Local Taxi Operator,Bentota,6.43177,80.00598,24 Hours,2202,False
+TRN0009,Car Rental,Local Car Rental Agency,Bentota,6.41849,79.99518,05:00-22:00,6169,True
+TRN0010,Airport Transfer,Private Transfer Service,Bentota,6.41764,80.01013,24 Hours,7841,True
+TRN0011,Boat Service,Local Boat Operator,Kalutara,6.59872,79.94688,05:00-22:00,6626,True
+TRN0012,Taxi Service,Local Taxi Operator,Kalutara,6.59157,79.97346,24 Hours,3238,False
+TRN0013,Airport Transfer,Private Transfer Service,Kalutara,6.57582,79.96274,24 Hours,9843,True
+TRN0014,Tuk Tuk,Independent Operator,Galle,6.06596,80.20702,24 Hours,799,False
+TRN0015,Airport Transfer,Private Transfer Service,Galle,6.05942,80.21492,24 Hours,4780,True
+TRN0016,Car Rental,Local Car Rental Agency,Galle,6.06623,80.23513,05:00-22:00,6962,True
+TRN0017,Taxi Service,Local Taxi Operator,Galle,6.06683,80.22023,24 Hours,1926,False
+TRN0018,Bus Station,Sri Lanka Transport Board (SLTB),Unawatuna,6.02166,80.25924,05:00-22:00,102,False
+TRN0019,Airport Transfer,Private Transfer Service,Unawatuna,6.00537,80.25877,24 Hours,6077,True
+TRN0020,Taxi Service,Local Taxi Operator,Unawatuna,5.99691,80.25179,24 Hours,5633,False
+TRN0021,Train Station,Sri Lanka Railways,Unawatuna,6.0027,80.23752,05:00-22:00,5076,False
+TRN0022,Taxi Service,Local Taxi Operator,Mirissa,5.93561,80.46479,24 Hours,1836,False
+TRN0023,Airport Transfer,Private Transfer Service,Mirissa,5.9435,80.46564,24 Hours,8755,True
+TRN0024,Boat Service,Local Boat Operator,Mirissa,5.93526,80.45336,05:00-22:00,2469,True
+TRN0025,Bus Station,Sri Lanka Transport Board (SLTB),Mirissa,5.94948,80.46762,05:00-22:00,233,False
+TRN0026,Car Rental,Local Car Rental Agency,Tangalle,6.01876,80.79738,05:00-22:00,13669,True
+TRN0027,Airport Transfer,Private Transfer Service,Tangalle,6.03578,80.79708,24 Hours,5080,True
+TRN0028,Taxi Service,Local Taxi Operator,Tangalle,6.01619,80.77933,24 Hours,2234,False
+TRN0029,Tuk Tuk,Independent Operator,Hikkaduwa,6.1519,80.08734,24 Hours,1566,False
+TRN0030,Car Rental,Local Car Rental Agency,Hikkaduwa,6.15204,80.10257,05:00-22:00,7914,True
+TRN0031,Airport Transfer,Private Transfer Service,Hikkaduwa,6.15397,80.11066,24 Hours,6566,True
+TRN0032,Bus Station,Sri Lanka Transport Board (SLTB),Hikkaduwa,6.15574,80.09722,05:00-22:00,122,False
+TRN0033,Airport Transfer,Private Transfer Service,Arugam Bay,6.84802,81.83306,24 Hours,11587,True
+TRN0034,Taxi Service,Local Taxi Operator,Arugam Bay,6.8394,81.83983,24 Hours,5023,False
+TRN0035,Tuk Tuk,Independent Operator,Arugam Bay,6.85121,81.85052,24 Hours,1658,False
+TRN0036,Car Rental,Local Car Rental Agency,Trincomalee,8.59545,81.21273,05:00-22:00,13139,True
+TRN0037,Taxi Service,Local Taxi Operator,Trincomalee,8.58504,81.22233,24 Hours,2851,False
+TRN0038,Boat Service,Local Boat Operator,Trincomalee,8.57956,81.20351,05:00-22:00,3584,True
+TRN0039,Tuk Tuk,Independent Operator,Trincomalee,8.58304,81.20882,24 Hours,2512,False
+TRN0040,Car Rental,Local Car Rental Agency,Nilaveli,8.68989,81.18201,05:00-22:00,6871,True
+TRN0041,Tuk Tuk,Independent Operator,Nilaveli,8.68226,81.17554,24 Hours,1273,False
+TRN0042,Airport Transfer,Private Transfer Service,Nilaveli,8.71063,81.18783,24 Hours,5217,True
+TRN0043,Bus Station,Sri Lanka Transport Board (SLTB),Pasikuda,7.92353,81.56739,05:00-22:00,340,False
+TRN0044,Boat Service,Local Boat Operator,Pasikuda,7.91855,81.5755,05:00-22:00,3131,True
+TRN0045,Train Station,Sri Lanka Railways,Pasikuda,7.93559,81.54968,05:00-22:00,1339,False
+TRN0046,Airport Transfer,Private Transfer Service,Jaffna,9.65903,80.03687,24 Hours,7616,True
+TRN0047,Boat Service,Local Boat Operator,Jaffna,9.67484,80.02452,05:00-22:00,3920,True
+TRN0048,Train Station,Sri Lanka Railways,Jaffna,9.6649,80.01551,05:00-22:00,5808,False
+TRN0049,Tuk Tuk,Independent Operator,Jaffna,9.67624,80.01745,24 Hours,2797,False
+TRN0050,Car Rental,Local Car Rental Agency,Jaffna,9.67478,80.02999,05:00-22:00,13949,True
+TRN0051,Airport Transfer,Private Transfer Service,Anuradhapura,8.31463,80.40408,24 Hours,6863,True
+TRN0052,Train Station,Sri Lanka Railways,Anuradhapura,8.30332,80.394,05:00-22:00,766,False
+TRN0053,Bus Station,Sri Lanka Transport Board (SLTB),Anuradhapura,8.30301,80.39429,05:00-22:00,204,False
+TRN0054,Tuk Tuk,Independent Operator,Anuradhapura,8.31979,80.3992,24 Hours,1663,False
+TRN0055,Boat Service,Local Boat Operator,Polonnaruwa,7.92704,81.03287,05:00-22:00,7738,True
+TRN0056,Bus Station,Sri Lanka Transport Board (SLTB),Polonnaruwa,7.95181,81.03163,05:00-22:00,239,False
+TRN0057,Car Rental,Local Car Rental Agency,Polonnaruwa,7.95515,81.00902,05:00-22:00,9479,True
+TRN0058,Train Station,Sri Lanka Railways,Sigiriya,7.95389,80.76805,05:00-22:00,7540,False
+TRN0059,Car Rental,Local Car Rental Agency,Sigiriya,7.96288,80.74992,05:00-22:00,7258,True
+TRN0060,Tuk Tuk,Independent Operator,Sigiriya,7.96647,80.75203,24 Hours,1508,False
+TRN0061,Bus Station,Sri Lanka Transport Board (SLTB),Sigiriya,7.94871,80.76141,05:00-22:00,493,False
+TRN0062,Airport Transfer,Private Transfer Service,Sigiriya,7.95979,80.7627,24 Hours,8080,True
+TRN0063,Train Station,Sri Lanka Railways,Dambulla,7.85524,80.66302,05:00-22:00,5575,False
+TRN0064,Taxi Service,Local Taxi Operator,Dambulla,7.86047,80.64059,24 Hours,2499,False
+TRN0065,Boat Service,Local Boat Operator,Dambulla,7.87916,80.66537,05:00-22:00,4229,True
+TRN0066,Tuk Tuk,Independent Operator,Dambulla,7.87836,80.66099,24 Hours,2030,False
+TRN0067,Airport Transfer,Private Transfer Service,Dambulla,7.87216,80.65323,24 Hours,8836,True
+TRN0068,Boat Service,Local Boat Operator,Kandy,7.27821,80.63095,05:00-22:00,1236,True
+TRN0069,Taxi Service,Local Taxi Operator,Kandy,7.28678,80.62649,24 Hours,2164,False
+TRN0070,Bus Station,Sri Lanka Transport Board (SLTB),Kandy,7.2973,80.63358,05:00-22:00,335,False
+TRN0071,Tuk Tuk,Independent Operator,Nuwara Eliya,6.93713,80.78071,24 Hours,523,False
+TRN0072,Airport Transfer,Private Transfer Service,Nuwara Eliya,6.9552,80.77638,24 Hours,6698,True
+TRN0073,Boat Service,Local Boat Operator,Nuwara Eliya,6.96024,80.78895,05:00-22:00,1359,True
+TRN0074,Taxi Service,Local Taxi Operator,Nuwara Eliya,6.94912,80.79187,24 Hours,5211,False
+TRN0075,Car Rental,Local Car Rental Agency,Nuwara Eliya,6.95944,80.78453,05:00-22:00,11323,True
+TRN0076,Tuk Tuk,Independent Operator,Ella,6.87204,81.04857,24 Hours,1658,False
+TRN0077,Car Rental,Local Car Rental Agency,Ella,6.85971,81.05796,05:00-22:00,11294,True
+TRN0078,Bus Station,Sri Lanka Transport Board (SLTB),Ella,6.87562,81.05135,05:00-22:00,128,False
+TRN0079,Boat Service,Local Boat Operator,Ella,6.87722,81.05762,05:00-22:00,7093,True
+TRN0080,Train Station,Sri Lanka Railways,Ella,6.87295,81.05671,05:00-22:00,579,False
+TRN0081,Car Rental,Local Car Rental Agency,Haputale,6.77222,80.9618,05:00-22:00,8916,True
+TRN0082,Airport Transfer,Private Transfer Service,Haputale,6.76986,80.96398,24 Hours,5966,True
+TRN0083,Train Station,Sri Lanka Railways,Haputale,6.75606,80.96783,05:00-22:00,7905,False
+TRN0084,Tuk Tuk,Independent Operator,Haputale,6.77746,80.94228,24 Hours,2133,False
+TRN0085,Bus Station,Sri Lanka Transport Board (SLTB),Haputale,6.77607,80.94527,05:00-22:00,145,False
+TRN0086,Boat Service,Local Boat Operator,Badulla,6.98845,81.06231,05:00-22:00,4182,True
+TRN0087,Bus Station,Sri Lanka Transport Board (SLTB),Badulla,6.98322,81.06454,05:00-22:00,499,False
+TRN0088,Tuk Tuk,Independent Operator,Badulla,7.00336,81.05522,24 Hours,2148,False
+TRN0089,Tuk Tuk,Independent Operator,Bandarawela,6.81709,80.98131,24 Hours,1722,False
+TRN0090,Boat Service,Local Boat Operator,Bandarawela,6.83541,81.00214,05:00-22:00,5021,True
+TRN0091,Bus Station,Sri Lanka Transport Board (SLTB),Bandarawela,6.83585,80.98049,05:00-22:00,321,False
+TRN0092,Train Station,Sri Lanka Railways,Bandarawela,6.83592,80.9889,05:00-22:00,6028,False
+TRN0093,Tuk Tuk,Independent Operator,Horton Plains,6.8105,80.79281,24 Hours,893,False
+TRN0094,Car Rental,Local Car Rental Agency,Horton Plains,6.80993,80.80584,05:00-22:00,12020,True
+TRN0095,Bus Station,Sri Lanka Transport Board (SLTB),Horton Plains,6.81599,80.79986,05:00-22:00,362,False
+TRN0096,Taxi Service,Local Taxi Operator,Horton Plains,6.80608,80.81756,24 Hours,3137,False
+TRN0097,Airport Transfer,Private Transfer Service,Yala,6.36058,81.53162,24 Hours,8612,True
+TRN0098,Boat Service,Local Boat Operator,Yala,6.37814,81.50554,05:00-22:00,5917,True
+TRN0099,Tuk Tuk,Independent Operator,Yala,6.36653,81.52475,24 Hours,2232,False
+TRN0100,Taxi Service,Local Taxi Operator,Yala,6.35952,81.52097,24 Hours,2239,False
+TRN0101,Boat Service,Local Boat Operator,Udawalawe,6.43618,80.89263,05:00-22:00,4556,True
+TRN0102,Taxi Service,Local Taxi Operator,Udawalawe,6.42717,80.90015,24 Hours,4989,False
+TRN0103,Car Rental,Local Car Rental Agency,Udawalawe,6.455,80.90307,05:00-22:00,7522,True
+TRN0104,Bus Station,Sri Lanka Transport Board (SLTB),Udawalawe,6.44829,80.8779,05:00-22:00,120,False
+TRN0105,Taxi Service,Local Taxi Operator,Wilpattu,8.46705,80.03374,24 Hours,5819,False
+TRN0106,Airport Transfer,Private Transfer Service,Wilpattu,8.44496,80.04271,24 Hours,9157,True
+TRN0107,Bus Station,Sri Lanka Transport Board (SLTB),Wilpattu,8.45896,80.05611,05:00-22:00,431,False
+TRN0108,Car Rental,Local Car Rental Agency,Wilpattu,8.4648,80.04638,05:00-22:00,14596,True
+TRN0109,Tuk Tuk,Independent Operator,Wilpattu,8.45251,80.06291,24 Hours,843,False
+TRN0110,Airport Transfer,Private Transfer Service,Sinharaja,6.40419,80.49154,24 Hours,6460,True
+TRN0111,Boat Service,Local Boat Operator,Sinharaja,6.39631,80.50184,05:00-22:00,2217,True
+TRN0112,Train Station,Sri Lanka Railways,Sinharaja,6.41221,80.48462,05:00-22:00,1046,False
+TRN0113,Tuk Tuk,Independent Operator,Sinharaja,6.39387,80.49841,24 Hours,1730,False
+TRN0114,Car Rental,Local Car Rental Agency,Kitulgala,6.99544,80.413,05:00-22:00,6781,True
+TRN0115,Airport Transfer,Private Transfer Service,Kitulgala,7.00433,80.40933,24 Hours,8513,True
+TRN0116,Taxi Service,Local Taxi Operator,Kitulgala,6.98877,80.43311,24 Hours,2126,False
+TRN0117,Car Rental,Local Car Rental Agency,Belihuloya,6.66429,80.77086,05:00-22:00,12961,True
+TRN0118,Train Station,Sri Lanka Railways,Belihuloya,6.66363,80.75993,05:00-22:00,3383,False
+TRN0119,Boat Service,Local Boat Operator,Belihuloya,6.68122,80.76398,05:00-22:00,1774,True
+TRN0120,Tuk Tuk,Independent Operator,Adam's Peak,6.82142,80.4913,24 Hours,1955,False
+TRN0121,Boat Service,Local Boat Operator,Adam's Peak,6.80099,80.48533,05:00-22:00,3087,True
+TRN0122,Car Rental,Local Car Rental Agency,Adam's Peak,6.81415,80.49546,05:00-22:00,7339,True
+TRN0123,Taxi Service,Local Taxi Operator,Adam's Peak,6.82053,80.4986,24 Hours,5624,False
+TRN0124,Train Station,Sri Lanka Railways,Matale,7.48155,80.61397,05:00-22:00,1470,False
+TRN0125,Tuk Tuk,Independent Operator,Matale,7.47856,80.6317,24 Hours,1246,False
+TRN0126,Airport Transfer,Private Transfer Service,Matale,7.47563,80.63374,24 Hours,10905,True
+TRN0127,Train Station,Sri Lanka Railways,Ratnapura,6.69063,80.40499,05:00-22:00,2571,False
+TRN0128,Boat Service,Local Boat Operator,Ratnapura,6.67174,80.38718,05:00-22:00,5810,True
+TRN0129,Airport Transfer,Private Transfer Service,Ratnapura,6.69543,80.4047,24 Hours,9931,True
+TRN0130,Taxi Service,Local Taxi Operator,Ratnapura,6.6917,80.40065,24 Hours,5227,False

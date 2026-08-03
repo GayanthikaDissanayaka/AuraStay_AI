@@ -1,8 +1,9 @@
 import { router } from "expo-router";
 import React, { useEffect } from "react";
-import { Image, StyleSheet, View } from "react-native";
+import { Image, StatusBar, StyleSheet, View } from "react-native";
 
 export default function WelcomeScreen() {
+
   useEffect(() => {
     const timer = setTimeout(() => {
       router.replace("/landing");
@@ -13,24 +14,35 @@ export default function WelcomeScreen() {
 
   return (
     <View style={styles.container}>
+
+      <StatusBar hidden />
+
+      {/* Starting Page Image */}
       <Image
         source={require("../assets/images/Startingpage.png")}
-        style={styles.fullScreenImage}
-        resizeMode="contain"
+        style={styles.logo}
+        resizeMode="cover"
       />
+
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "rgb(221, 236, 236)",
   },
-  fullScreenImage: {
-    width: "120%",
-    height: "140%",
+
+  background: {
+    position: "absolute",
+    width: "100%",
+    height: "100%",
   },
+
+  logo: {
+    width: "100%",
+    height: "100%",
+  },
+
 });

@@ -1,5 +1,13 @@
 /* Register.css - Complete Styles for Medium-Range Hotels */
 
+/* ── FORCE SCROLLING ── */
+html, body {
+  height: 100%;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,11 +15,11 @@
 }
 
 .register-container {
-  min-height: 100vh;
+  height: 100vh;           /* fixed height = viewport */
+  overflow-y: auto;        /* enable scroll when content overflows */
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 40px 20px;
   position: relative;
-  overflow-y: auto;
 }
 
 .register-container::before {
@@ -33,7 +41,7 @@
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   position: relative;
   animation: slideUp 0.5s ease;
-  overflow: hidden;
+  overflow: hidden;        /* keeps card corners rounded */
 }
 
 @keyframes slideUp {

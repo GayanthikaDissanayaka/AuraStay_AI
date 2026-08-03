@@ -78,14 +78,14 @@ export default function SignUp() {
       // Show success message first
       Alert.alert(
         '✅ Account Created Successfully!',
-        `Welcome to AuraStay AI, ${fullName}!\n\nYour account has been created. You will now be redirected to the dashboard.`,
+        `Welcome to AuraStay AI, ${fullName}!\n\nYour account has been created. You will now be redirected to the login page.`,
         [
           { 
-            text: 'Go to Dashboard', 
+            text: 'Go to Login', 
             onPress: () => {
-              console.log('Navigating to dashboard...');
-              // Replace the current screen with dashboard so user can't go back to signup
-              router.replace('/dashboard');
+              console.log('Navigating to login...');
+              // Replace the current screen with login so user can't go back to signup
+              router.replace('/login');
             }
           }
         ]
@@ -126,7 +126,7 @@ export default function SignUp() {
           <Text style={styles.backButtonText}>← Back</Text>
         </TouchableOpacity>
 
-        <Text style={styles.title}>Create Account</Text>
+        <Text style={styles.title}>Sign In</Text>
         <Text style={styles.subtitle}>Join AuraStay AI today</Text>
 
         <TextInput
@@ -178,7 +178,7 @@ export default function SignUp() {
           {loading ? (
             <ActivityIndicator color="white" />
           ) : (
-            <Text style={styles.buttonText}>Create Account</Text>
+            <Text style={styles.buttonText}>Sign In</Text>
           )}
         </TouchableOpacity>
 

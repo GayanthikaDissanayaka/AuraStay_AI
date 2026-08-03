@@ -420,6 +420,7 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard">
+
       {/* HEADER */}
       <div className="welcome-section">
         <div>

@@ -1,0 +1,205 @@
+service_id,service_type,name,location,latitude,longitude,phone,opening_hours
+SVC0001,Hospital,Colombo General Hospital,Colombo,6.91945,79.8537,+94685447210,24 Hours
+SVC0002,Police,Colombo Police Station,Colombo,6.93081,79.85981,+94544140556,24 Hours
+SVC0003,Tourist Police,Colombo Tourist Police Unit,Colombo,6.92111,79.86103,+94384105251,24 Hours
+SVC0004,Pharmacy,Colombo Central Pharmacy,Colombo,6.91838,79.86284,+94215350628,08:00-20:00
+SVC0005,ATM,Commercial Bank ATM - Colombo,Colombo,6.92248,79.86715,+94248277938,08:00-20:00
+SVC0006,Fuel Station,Ceypetco Filling Station - Colombo,Colombo,6.92331,79.8603,+94791300567,08:00-20:00
+SVC0007,Hospital,Negombo General Hospital,Negombo,7.19853,79.82725,+94117625890,24 Hours
+SVC0008,Police,Negombo Police Station,Negombo,7.20615,79.8354,+94251223214,24 Hours
+SVC0009,Tourist Police,Negombo Tourist Police Unit,Negombo,7.2103,79.83163,+94329004743,24 Hours
+SVC0010,Pharmacy,Negombo Central Pharmacy,Negombo,7.2122,79.843,+94697796309,08:00-20:00
+SVC0011,ATM,Commercial Bank ATM - Negombo,Negombo,7.2139,79.82659,+94889165848,08:00-20:00
+SVC0012,Fuel Station,Ceypetco Filling Station - Negombo,Negombo,7.20791,79.8279,+94497052024,08:00-20:00
+SVC0013,Hospital,Bentota General Hospital,Bentota,6.42084,80.00523,+94616077736,24 Hours
+SVC0014,Police,Bentota Police Station,Bentota,6.41885,79.99548,+94223098653,24 Hours
+SVC0015,Tourist Police,Bentota Tourist Police Unit,Bentota,6.42836,79.99955,+94281232799,24 Hours
+SVC0016,Pharmacy,Bentota Central Pharmacy,Bentota,6.42719,79.9857,+94352877580,08:00-20:00
+SVC0017,ATM,Commercial Bank ATM - Bentota,Bentota,6.42253,79.99585,+94134157826,08:00-20:00
+SVC0018,Fuel Station,Ceypetco Filling Station - Bentota,Bentota,6.41776,79.99251,+94144510288,08:00-20:00
+SVC0019,Hospital,Kalutara General Hospital,Kalutara,6.57606,79.95227,+94723435283,24 Hours
+SVC0020,Police,Kalutara Police Station,Kalutara,6.58334,79.95335,+94418311317,24 Hours
+SVC0021,Tourist Police,Kalutara Tourist Police Unit,Kalutara,6.58675,79.96449,+94914203013,24 Hours
+SVC0022,Pharmacy,Kalutara Central Pharmacy,Kalutara,6.59141,79.9547,+94226048564,08:00-20:00
+SVC0023,ATM,Commercial Bank ATM - Kalutara,Kalutara,6.57875,79.95279,+94703485807,08:00-20:00
+SVC0024,Fuel Station,Ceypetco Filling Station - Kalutara,Kalutara,6.58813,79.96483,+94718077958,08:00-20:00
+SVC0025,Hospital,Galle General Hospital,Galle,6.04413,80.22972,+94132953854,24 Hours
+SVC0026,Police,Galle Police Station,Galle,6.04454,80.22183,+94323557220,24 Hours
+SVC0027,Tourist Police,Galle Tourist Police Unit,Galle,6.05768,80.22842,+94679137735,24 Hours
+SVC0028,Pharmacy,Galle Central Pharmacy,Galle,6.05778,80.22703,+94711329299,08:00-20:00
+SVC0029,ATM,Commercial Bank ATM - Galle,Galle,6.05029,80.2273,+94685070650,08:00-20:00
+SVC0030,Fuel Station,Ceypetco Filling Station - Galle,Galle,6.0451,80.2289,+94365946450,08:00-20:00
+SVC0031,Hospital,Unawatuna General Hospital,Unawatuna,6.01175,80.25525,+94837572195,24 Hours
+SVC0032,Police,Unawatuna Police Station,Unawatuna,6.00985,80.25177,+94176601074,24 Hours
+SVC0033,Tourist Police,Unawatuna Tourist Police Unit,Unawatuna,6.01133,80.25353,+94122722408,24 Hours
+SVC0034,Pharmacy,Unawatuna Central Pharmacy,Unawatuna,6.00243,80.24011,+94918244199,08:00-20:00
+SVC0035,ATM,Commercial Bank ATM - Unawatuna,Unawatuna,6.00574,80.24209,+94649316519,08:00-20:00
+SVC0036,Fuel Station,Ceypetco Filling Station - Unawatuna,Unawatuna,6.01824,80.24328,+94855878387,08:00-20:00
+SVC0037,Hospital,Mirissa General Hospital,Mirissa,5.95782,80.45564,+94159178834,24 Hours
+SVC0038,Police,Mirissa Police Station,Mirissa,5.94194,80.46469,+94629155420,24 Hours
+SVC0039,Tourist Police,Mirissa Tourist Police Unit,Mirissa,5.95147,80.45886,+94769185628,24 Hours
+SVC0040,Pharmacy,Mirissa Central Pharmacy,Mirissa,5.94941,80.46328,+94402018455,08:00-20:00
+SVC0041,ATM,Commercial Bank ATM - Mirissa,Mirissa,5.94287,80.46883,+94781319096,08:00-20:00
+SVC0042,Fuel Station,Ceypetco Filling Station - Mirissa,Mirissa,5.9578,80.46191,+94656299086,08:00-20:00
+SVC0043,Hospital,Tangalle General Hospital,Tangalle,6.01819,80.7972,+94812065530,24 Hours
+SVC0044,Police,Tangalle Police Station,Tangalle,6.01564,80.78421,+94457998405,24 Hours
+SVC0045,Tourist Police,Tangalle Tourist Police Unit,Tangalle,6.01935,80.79285,+94712961940,24 Hours
+SVC0046,Pharmacy,Tangalle Central Pharmacy,Tangalle,6.03157,80.79814,+94746817736,08:00-20:00
+SVC0047,ATM,Commercial Bank ATM - Tangalle,Tangalle,6.02905,80.79211,+94688318725,08:00-20:00
+SVC0048,Fuel Station,Ceypetco Filling Station - Tangalle,Tangalle,6.02112,80.79102,+94133706725,08:00-20:00
+SVC0049,Hospital,Hikkaduwa General Hospital,Hikkaduwa,6.15055,80.0925,+94474224602,24 Hours
+SVC0050,Police,Hikkaduwa Police Station,Hikkaduwa,6.14814,80.10327,+94716768801,24 Hours
+SVC0051,Tourist Police,Hikkaduwa Tourist Police Unit,Hikkaduwa,6.13957,80.10621,+94674894044,24 Hours
+SVC0052,Pharmacy,Hikkaduwa Central Pharmacy,Hikkaduwa,6.14053,80.10917,+94754685993,08:00-20:00
+SVC0053,ATM,Commercial Bank ATM - Hikkaduwa,Hikkaduwa,6.14881,80.10013,+94866690043,08:00-20:00
+SVC0054,Fuel Station,Ceypetco Filling Station - Hikkaduwa,Hikkaduwa,6.13634,80.10355,+94888859576,08:00-20:00
+SVC0055,Hospital,Arugam Bay General Hospital,Arugam Bay,6.84825,81.83021,+94275922335,24 Hours
+SVC0056,Police,Arugam Bay Police Station,Arugam Bay,6.84246,81.83863,+94607993768,24 Hours
+SVC0057,Tourist Police,Arugam Bay Tourist Police Unit,Arugam Bay,6.84466,81.82863,+94578924295,24 Hours
+SVC0058,Pharmacy,Arugam Bay Central Pharmacy,Arugam Bay,6.84432,81.84418,+94314476383,08:00-20:00
+SVC0059,ATM,Commercial Bank ATM - Arugam Bay,Arugam Bay,6.83359,81.83075,+94472446060,08:00-20:00
+SVC0060,Fuel Station,Ceypetco Filling Station - Arugam Bay,Arugam Bay,6.84943,81.82962,+94723165880,08:00-20:00
+SVC0061,Hospital,Trincomalee General Hospital,Trincomalee,8.59449,81.21505,+94334346789,24 Hours
+SVC0062,Police,Trincomalee Police Station,Trincomalee,8.58234,81.22261,+94319257506,24 Hours
+SVC0063,Tourist Police,Trincomalee Tourist Police Unit,Trincomalee,8.58631,81.2155,+94237979059,24 Hours
+SVC0064,Pharmacy,Trincomalee Central Pharmacy,Trincomalee,8.58458,81.21706,+94746094433,08:00-20:00
+SVC0065,ATM,Commercial Bank ATM - Trincomalee,Trincomalee,8.58067,81.21302,+94414513701,08:00-20:00
+SVC0066,Fuel Station,Ceypetco Filling Station - Trincomalee,Trincomalee,8.59679,81.21036,+94821789356,08:00-20:00
+SVC0067,Hospital,Nilaveli General Hospital,Nilaveli,8.69913,81.1865,+94137019442,24 Hours
+SVC0068,Police,Nilaveli Police Station,Nilaveli,8.70147,81.18262,+94446990202,24 Hours
+SVC0069,Tourist Police,Nilaveli Tourist Police Unit,Nilaveli,8.7054,81.18908,+94313931227,24 Hours
+SVC0070,Pharmacy,Nilaveli Central Pharmacy,Nilaveli,8.69072,81.18147,+94751536367,08:00-20:00
+SVC0071,ATM,Commercial Bank ATM - Nilaveli,Nilaveli,8.6894,81.1904,+94196666248,08:00-20:00
+SVC0072,Fuel Station,Ceypetco Filling Station - Nilaveli,Nilaveli,8.69274,81.19658,+94662912087,08:00-20:00
+SVC0073,Hospital,Pasikuda General Hospital,Pasikuda,7.92562,81.55697,+94904803231,24 Hours
+SVC0074,Police,Pasikuda Police Station,Pasikuda,7.92934,81.56614,+94264759700,24 Hours
+SVC0075,Tourist Police,Pasikuda Tourist Police Unit,Pasikuda,7.92034,81.55535,+94735325537,24 Hours
+SVC0076,Pharmacy,Pasikuda Central Pharmacy,Pasikuda,7.91773,81.56673,+94546959954,08:00-20:00
+SVC0077,ATM,Commercial Bank ATM - Pasikuda,Pasikuda,7.93028,81.56149,+94165487758,08:00-20:00
+SVC0078,Fuel Station,Ceypetco Filling Station - Pasikuda,Pasikuda,7.93388,81.56811,+94309646766,08:00-20:00
+SVC0079,Hospital,Jaffna General Hospital,Jaffna,9.66321,80.03287,+94882747213,24 Hours
+SVC0080,Police,Jaffna Police Station,Jaffna,9.65562,80.01774,+94178345513,24 Hours
+SVC0081,Tourist Police,Jaffna Tourist Police Unit,Jaffna,9.65689,80.01664,+94692861110,24 Hours
+SVC0082,Pharmacy,Jaffna Central Pharmacy,Jaffna,9.66212,80.03423,+94242709062,08:00-20:00
+SVC0083,ATM,Commercial Bank ATM - Jaffna,Jaffna,9.65229,80.01794,+94821704130,08:00-20:00
+SVC0084,Fuel Station,Ceypetco Filling Station - Jaffna,Jaffna,9.66054,80.03418,+94752768504,08:00-20:00
+SVC0085,Hospital,Anuradhapura General Hospital,Anuradhapura,8.30772,80.40384,+94322980707,24 Hours
+SVC0086,Police,Anuradhapura Police Station,Anuradhapura,8.30223,80.39667,+94377067286,24 Hours
+SVC0087,Tourist Police,Anuradhapura Tourist Police Unit,Anuradhapura,8.32113,80.413,+94315901010,24 Hours
+SVC0088,Pharmacy,Anuradhapura Central Pharmacy,Anuradhapura,8.3015,80.41274,+94679487536,08:00-20:00
+SVC0089,ATM,Commercial Bank ATM - Anuradhapura,Anuradhapura,8.31418,80.41106,+94742665880,08:00-20:00
+SVC0090,Fuel Station,Ceypetco Filling Station - Anuradhapura,Anuradhapura,8.31049,80.40401,+94307102492,08:00-20:00
+SVC0091,Hospital,Polonnaruwa General Hospital,Polonnaruwa,7.94008,81.02214,+94533311438,24 Hours
+SVC0092,Police,Polonnaruwa Police Station,Polonnaruwa,7.93309,81.0094,+94264387157,24 Hours
+SVC0093,Tourist Police,Polonnaruwa Tourist Police Unit,Polonnaruwa,7.93646,81.02289,+94677975124,24 Hours
+SVC0094,Pharmacy,Polonnaruwa Central Pharmacy,Polonnaruwa,7.93434,81.02227,+94115115720,08:00-20:00
+SVC0095,ATM,Commercial Bank ATM - Polonnaruwa,Polonnaruwa,7.9497,81.01068,+94716726400,08:00-20:00
+SVC0096,Fuel Station,Ceypetco Filling Station - Polonnaruwa,Polonnaruwa,7.94375,81.01768,+94479472875,08:00-20:00
+SVC0097,Hospital,Sigiriya General Hospital,Sigiriya,7.96436,80.75384,+94322429986,24 Hours
+SVC0098,Police,Sigiriya Police Station,Sigiriya,7.96085,80.76706,+94457248445,24 Hours
+SVC0099,Tourist Police,Sigiriya Tourist Police Unit,Sigiriya,7.96589,80.76396,+94647050592,24 Hours
+SVC0100,Pharmacy,Sigiriya Central Pharmacy,Sigiriya,7.95694,80.76266,+94915117989,08:00-20:00
+SVC0101,ATM,Commercial Bank ATM - Sigiriya,Sigiriya,7.96438,80.76171,+94309886057,08:00-20:00
+SVC0102,Fuel Station,Ceypetco Filling Station - Sigiriya,Sigiriya,7.94761,80.76892,+94644828258,08:00-20:00
+SVC0103,Hospital,Dambulla General Hospital,Dambulla,7.87129,80.65523,+94288194453,24 Hours
+SVC0104,Police,Dambulla Police Station,Dambulla,7.86181,80.65488,+94637867070,24 Hours
+SVC0105,Tourist Police,Dambulla Tourist Police Unit,Dambulla,7.86538,80.65472,+94699659648,24 Hours
+SVC0106,Pharmacy,Dambulla Central Pharmacy,Dambulla,7.85963,80.65486,+94571499339,08:00-20:00
+SVC0107,ATM,Commercial Bank ATM - Dambulla,Dambulla,7.87749,80.64266,+94673442499,08:00-20:00
+SVC0108,Fuel Station,Ceypetco Filling Station - Dambulla,Dambulla,7.87704,80.64984,+94129679670,08:00-20:00
+SVC0109,Hospital,Kandy General Hospital,Kandy,7.29802,80.63935,+94192422342,24 Hours
+SVC0110,Police,Kandy Police Station,Kandy,7.29194,80.63847,+94546281544,24 Hours
+SVC0111,Tourist Police,Kandy Tourist Police Unit,Kandy,7.29817,80.63178,+94623756910,24 Hours
+SVC0112,Pharmacy,Kandy Central Pharmacy,Kandy,7.28714,80.63705,+94662031267,08:00-20:00
+SVC0113,ATM,Commercial Bank ATM - Kandy,Kandy,7.29676,80.63895,+94611622329,08:00-20:00
+SVC0114,Fuel Station,Ceypetco Filling Station - Kandy,Kandy,7.29656,80.63241,+94301969887,08:00-20:00
+SVC0115,Hospital,Nuwara Eliya General Hospital,Nuwara Eliya,6.95606,80.7815,+94919720433,24 Hours
+SVC0116,Police,Nuwara Eliya Police Station,Nuwara Eliya,6.95059,80.77922,+94488034775,24 Hours
+SVC0117,Tourist Police,Nuwara Eliya Tourist Police Unit,Nuwara Eliya,6.94619,80.78643,+94626105693,24 Hours
+SVC0118,Pharmacy,Nuwara Eliya Central Pharmacy,Nuwara Eliya,6.94762,80.79301,+94516774002,08:00-20:00
+SVC0119,ATM,Commercial Bank ATM - Nuwara Eliya,Nuwara Eliya,6.94747,80.78807,+94125693941,08:00-20:00
+SVC0120,Fuel Station,Ceypetco Filling Station - Nuwara Eliya,Nuwara Eliya,6.94445,80.78657,+94783463932,08:00-20:00
+SVC0121,Hospital,Ella General Hospital,Ella,6.86125,81.03806,+94628485810,24 Hours
+SVC0122,Police,Ella Police Station,Ella,6.86877,81.04996,+94378417942,24 Hours
+SVC0123,Tourist Police,Ella Tourist Police Unit,Ella,6.86909,81.04587,+94557786479,24 Hours
+SVC0124,Pharmacy,Ella Central Pharmacy,Ella,6.8643,81.05387,+94366058857,08:00-20:00
+SVC0125,ATM,Commercial Bank ATM - Ella,Ella,6.86708,81.04618,+94211620256,08:00-20:00
+SVC0126,Fuel Station,Ceypetco Filling Station - Ella,Ella,6.85721,81.04342,+94796611860,08:00-20:00
+SVC0127,Hospital,Haputale General Hospital,Haputale,6.7639,80.95438,+94603114023,24 Hours
+SVC0128,Police,Haputale Police Station,Haputale,6.7679,80.95707,+94775763519,24 Hours
+SVC0129,Tourist Police,Haputale Tourist Police Unit,Haputale,6.76846,80.9617,+94382557253,24 Hours
+SVC0130,Pharmacy,Haputale Central Pharmacy,Haputale,6.77256,80.96076,+94766238726,08:00-20:00
+SVC0131,ATM,Commercial Bank ATM - Haputale,Haputale,6.77541,80.94676,+94776716146,08:00-20:00
+SVC0132,Fuel Station,Ceypetco Filling Station - Haputale,Haputale,6.76022,80.94655,+94311392951,08:00-20:00
+SVC0133,Hospital,Badulla General Hospital,Badulla,6.99635,81.06296,+94145340101,24 Hours
+SVC0134,Police,Badulla Police Station,Badulla,6.98827,81.06354,+94416099302,24 Hours
+SVC0135,Tourist Police,Badulla Tourist Police Unit,Badulla,6.98461,81.06369,+94659477100,24 Hours
+SVC0136,Pharmacy,Badulla Central Pharmacy,Badulla,6.99043,81.04703,+94252005722,08:00-20:00
+SVC0137,ATM,Commercial Bank ATM - Badulla,Badulla,6.99312,81.05014,+94585357990,08:00-20:00
+SVC0138,Fuel Station,Ceypetco Filling Station - Badulla,Badulla,6.9891,81.05115,+94919514426,08:00-20:00
+SVC0139,Hospital,Bandarawela General Hospital,Bandarawela,6.83796,80.98848,+94563077237,24 Hours
+SVC0140,Police,Bandarawela Police Station,Bandarawela,6.82813,80.98991,+94173092954,24 Hours
+SVC0141,Tourist Police,Bandarawela Tourist Police Unit,Bandarawela,6.83622,80.98315,+94685998957,24 Hours
+SVC0142,Pharmacy,Bandarawela Central Pharmacy,Bandarawela,6.83017,80.98014,+94841087466,08:00-20:00
+SVC0143,ATM,Commercial Bank ATM - Bandarawela,Bandarawela,6.82552,80.99132,+94696687145,08:00-20:00
+SVC0144,Fuel Station,Ceypetco Filling Station - Bandarawela,Bandarawela,6.82553,80.9882,+94419947098,08:00-20:00
+SVC0145,Hospital,Horton Plains General Hospital,Horton Plains,6.80628,80.79674,+94874923148,24 Hours
+SVC0146,Police,Horton Plains Police Station,Horton Plains,6.80345,80.79973,+94556019770,24 Hours
+SVC0147,Tourist Police,Horton Plains Tourist Police Unit,Horton Plains,6.81136,80.80427,+94473348331,24 Hours
+SVC0148,Pharmacy,Horton Plains Central Pharmacy,Horton Plains,6.80822,80.8056,+94599718559,08:00-20:00
+SVC0149,ATM,Commercial Bank ATM - Horton Plains,Horton Plains,6.79297,80.80726,+94422765414,08:00-20:00
+SVC0150,Fuel Station,Ceypetco Filling Station - Horton Plains,Horton Plains,6.81113,80.80663,+94529664623,08:00-20:00
+SVC0151,Hospital,Yala General Hospital,Yala,6.37888,81.52618,+94854230541,24 Hours
+SVC0152,Police,Yala Police Station,Yala,6.36706,81.51274,+94578622050,24 Hours
+SVC0153,Tourist Police,Yala Tourist Police Unit,Yala,6.37472,81.51672,+94233458755,24 Hours
+SVC0154,Pharmacy,Yala Central Pharmacy,Yala,6.3793,81.5265,+94657913101,08:00-20:00
+SVC0155,ATM,Commercial Bank ATM - Yala,Yala,6.36957,81.51324,+94212547674,08:00-20:00
+SVC0156,Fuel Station,Ceypetco Filling Station - Yala,Yala,6.37811,81.514,+94188128416,08:00-20:00
+SVC0157,Hospital,Udawalawe General Hospital,Udawalawe,6.44725,80.88747,+94278990200,24 Hours
+SVC0158,Police,Udawalawe Police Station,Udawalawe,6.44415,80.88091,+94388485391,24 Hours
+SVC0159,Tourist Police,Udawalawe Tourist Police Unit,Udawalawe,6.44328,80.88804,+94207195728,24 Hours
+SVC0160,Pharmacy,Udawalawe Central Pharmacy,Udawalawe,6.44253,80.88236,+94787757085,08:00-20:00
+SVC0161,ATM,Commercial Bank ATM - Udawalawe,Udawalawe,6.44554,80.89626,+94869706452,08:00-20:00
+SVC0162,Fuel Station,Ceypetco Filling Station - Udawalawe,Udawalawe,6.43513,80.88091,+94615424046,08:00-20:00
+SVC0163,Hospital,Wilpattu General Hospital,Wilpattu,8.44977,80.05084,+94859368933,24 Hours
+SVC0164,Police,Wilpattu Police Station,Wilpattu,8.46144,80.04893,+94658383316,24 Hours
+SVC0165,Tourist Police,Wilpattu Tourist Police Unit,Wilpattu,8.45394,80.04582,+94737994796,24 Hours
+SVC0166,Pharmacy,Wilpattu Central Pharmacy,Wilpattu,8.46119,80.04794,+94313421727,08:00-20:00
+SVC0167,ATM,Commercial Bank ATM - Wilpattu,Wilpattu,8.46906,80.04073,+94753132786,08:00-20:00
+SVC0168,Fuel Station,Ceypetco Filling Station - Wilpattu,Wilpattu,8.4632,80.04609,+94738679146,08:00-20:00
+SVC0169,Hospital,Sinharaja General Hospital,Sinharaja,6.40496,80.49735,+94279609823,24 Hours
+SVC0170,Police,Sinharaja Police Station,Sinharaja,6.41025,80.50283,+94782980687,24 Hours
+SVC0171,Tourist Police,Sinharaja Tourist Police Unit,Sinharaja,6.39897,80.48508,+94388640887,24 Hours
+SVC0172,Pharmacy,Sinharaja Central Pharmacy,Sinharaja,6.41089,80.49457,+94711547061,08:00-20:00
+SVC0173,ATM,Commercial Bank ATM - Sinharaja,Sinharaja,6.40188,80.48459,+94317196363,08:00-20:00
+SVC0174,Fuel Station,Ceypetco Filling Station - Sinharaja,Sinharaja,6.39811,80.50088,+94267855503,08:00-20:00
+SVC0175,Hospital,Kitulgala General Hospital,Kitulgala,6.98464,80.41627,+94253027802,24 Hours
+SVC0176,Police,Kitulgala Police Station,Kitulgala,6.98533,80.4169,+94585858523,24 Hours
+SVC0177,Tourist Police,Kitulgala Tourist Police Unit,Kitulgala,6.98219,80.42018,+94169770751,24 Hours
+SVC0178,Pharmacy,Kitulgala Central Pharmacy,Kitulgala,6.98215,80.42581,+94302975386,08:00-20:00
+SVC0179,ATM,Commercial Bank ATM - Kitulgala,Kitulgala,6.98547,80.4206,+94586115785,08:00-20:00
+SVC0180,Fuel Station,Ceypetco Filling Station - Kitulgala,Kitulgala,6.9984,80.42282,+94586087859,08:00-20:00
+SVC0181,Hospital,Belihuloya General Hospital,Belihuloya,6.66736,80.76319,+94489152477,24 Hours
+SVC0182,Police,Belihuloya Police Station,Belihuloya,6.66336,80.77009,+94143396950,24 Hours
+SVC0183,Tourist Police,Belihuloya Tourist Police Unit,Belihuloya,6.67658,80.76994,+94298075907,24 Hours
+SVC0184,Pharmacy,Belihuloya Central Pharmacy,Belihuloya,6.66786,80.77131,+94176119801,08:00-20:00
+SVC0185,ATM,Commercial Bank ATM - Belihuloya,Belihuloya,6.666,80.7579,+94474616856,08:00-20:00
+SVC0186,Fuel Station,Ceypetco Filling Station - Belihuloya,Belihuloya,6.66795,80.77585,+94349200596,08:00-20:00
+SVC0187,Hospital,Adam's Peak General Hospital,Adam's Peak,6.80311,80.5032,+94113052321,24 Hours
+SVC0188,Police,Adam's Peak Police Station,Adam's Peak,6.80362,80.50012,+94816849358,24 Hours
+SVC0189,Tourist Police,Adam's Peak Tourist Police Unit,Adam's Peak,6.80153,80.49841,+94191749647,24 Hours
+SVC0190,Pharmacy,Adam's Peak Central Pharmacy,Adam's Peak,6.81472,80.49635,+94649072800,08:00-20:00
+SVC0191,ATM,Commercial Bank ATM - Adam's Peak,Adam's Peak,6.8129,80.50531,+94846195935,08:00-20:00
+SVC0192,Fuel Station,Ceypetco Filling Station - Adam's Peak,Adam's Peak,6.81814,80.49409,+94838589583,08:00-20:00
+SVC0193,Hospital,Matale General Hospital,Matale,7.46549,80.61645,+94547330138,24 Hours
+SVC0194,Police,Matale Police Station,Matale,7.47735,80.63194,+94713228175,24 Hours
+SVC0195,Tourist Police,Matale Tourist Police Unit,Matale,7.4683,80.63024,+94289468532,24 Hours
+SVC0196,Pharmacy,Matale Central Pharmacy,Matale,7.46792,80.62587,+94698548562,08:00-20:00
+SVC0197,ATM,Commercial Bank ATM - Matale,Matale,7.45928,80.62851,+94683499513,08:00-20:00
+SVC0198,Fuel Station,Ceypetco Filling Station - Matale,Matale,7.46005,80.62992,+94522498456,08:00-20:00
+SVC0199,Hospital,Ratnapura General Hospital,Ratnapura,6.68844,80.40537,+94907872422,24 Hours
+SVC0200,Police,Ratnapura Police Station,Ratnapura,6.67352,80.39726,+94604906109,24 Hours
+SVC0201,Tourist Police,Ratnapura Tourist Police Unit,Ratnapura,6.67806,80.3984,+94616687440,24 Hours
+SVC0202,Pharmacy,Ratnapura Central Pharmacy,Ratnapura,6.67455,80.40994,+94801768727,08:00-20:00
+SVC0203,ATM,Commercial Bank ATM - Ratnapura,Ratnapura,6.68388,80.39731,+94675653581,08:00-20:00
+SVC0204,Fuel Station,Ceypetco Filling Station - Ratnapura,Ratnapura,6.68074,80.40014,+94223778554,08:00-20:00

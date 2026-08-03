@@ -1,7 +1,8 @@
 // Hotel.jsx
 import React, { useState, useEffect } from "react";
-import { db } from "../firebase/firebase";
-import { collection, getDocs, deleteDoc, doc, updateDoc } from "firebase/firestore";
+import { db } from "../firebase/firebase"; // remove `storage` import
+import { collection, getDocs, deleteDoc, doc, updateDoc, setDoc } from "firebase/firestore";
+import { uploadImage } from "../cloudinary/uploadImage"; 
 import "./Hotel.css";
 
 const Hotel = () => {
@@ -9,7 +10,26 @@ const Hotel = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedHotel, setSelectedHotel] = useState(null);
+  const [amenitiesInput, setAmenitiesInput] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [debug, setDebug] = useState("");
+
+  const emptyHotel = {
+    name: "",
+    location: "",
+    description: "",
+    totalRooms: "",
+    minPrice: "",
+    maxPrice: "",
+    images: []
+  };
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [newHotel, setNewHotel] = useState(emptyHotel);
+  const [newAmenitiesInput, setNewAmenitiesInput] = useState("");
+  const [newHotelId, setNewHotelId] = useState(null);
+  const [addUploading, setAddUploading] = useState(false);
+  const [addSaving, setAddSaving] = useState(false);
 
   useEffect(() => {
     fetchHotels();
@@ -57,9 +77,52 @@ const Hotel = () => {
     }
   };
 
+  const openEditModal = (hotel) => {
+    setSelectedHotel({ ...hotel, images: hotel.images || [] });
+    setAmenitiesInput((hotel.amenities || []).join(", "));
+  };
+
+  const closeEditModal = () => {
+    setSelectedHotel(null);
+    setAmenitiesInput("");
+  };
+
+const handleImageUpload = async (e) => {
+  const files = Array.from(e.target.files || []);
+  if (files.length === 0 || !selectedHotel) return;
+
+  setUploading(true);
+  setError(null);
+  try {
+    const uploadedUrls = [];
+    for (const file of files) {
+      const url = await uploadImage(file);
+      uploadedUrls.push(url);
+    }
+    setSelectedHotel((prev) => ({
+      ...prev,
+      images: [...(prev.images || []), ...uploadedUrls]
+    }));
+  } catch (err) {
+    console.error("Error uploading images:", err);
+    setError("Failed to upload image(s): " + err.message);
+  } finally {
+    setUploading(false);
+    e.target.value = "";
+  }
+};
+
+  const handleRemoveImage = (imageUrl) => {
+  setSelectedHotel((prev) => ({
+    ...prev,
+    images: (prev.images || []).filter((img) => img !== imageUrl)
+  }));
+};
+
   const handleEditHotel = async () => {
     if (!selectedHotel) return;
 
+    setSaving(true);
     try {
       const hotelRef = doc(db, "hotels", selectedHotel.id);
       await updateDoc(hotelRef, {
@@ -69,13 +132,104 @@ const Hotel = () => {
         totalRooms: selectedHotel.totalRooms,
         minPrice: selectedHotel.minPrice,
         maxPrice: selectedHotel.maxPrice,
-        amenities: selectedHotel.amenities
+        amenities: amenitiesInput
+          .split(",")
+          .map((a) => a.trim())
+          .filter(Boolean),
+        images: selectedHotel.images || []
       });
-      setSelectedHotel(null);
+      closeEditModal();
       fetchHotels();
     } catch (err) {
       console.error("Error updating hotel:", err);
       setError("Failed to update hotel: " + err.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const openAddModal = () => {
+    // Pre-generate the doc ID so images can be uploaded to a matching storage path
+    // before the Firestore document actually exists.
+    const newRef = doc(collection(db, "hotels"));
+    setNewHotelId(newRef.id);
+    setNewHotel(emptyHotel);
+    setNewAmenitiesInput("");
+    setShowAddModal(true);
+  };
+
+  const closeAddModal = () => {
+    setShowAddModal(false);
+    setNewHotel(emptyHotel);
+    setNewAmenitiesInput("");
+    setNewHotelId(null);
+  };
+
+  const handleNewImageUpload = async (e) => {
+  const files = Array.from(e.target.files || []);
+  if (files.length === 0 || !newHotelId) return;
+
+  setAddUploading(true);
+  setError(null);
+  try {
+    const uploadedUrls = [];
+    for (const file of files) {
+      const url = await uploadImage(file);
+      uploadedUrls.push(url);
+    }
+    setNewHotel((prev) => ({
+      ...prev,
+      images: [...(prev.images || []), ...uploadedUrls]
+    }));
+  } catch (err) {
+    console.error("Error uploading images:", err);
+    setError("Failed to upload image(s): " + err.message);
+  } finally {
+    setAddUploading(false);
+    e.target.value = "";
+  }
+};
+
+  const handleRemoveNewImage = (imageUrl) => {
+  setNewHotel((prev) => ({
+    ...prev,
+    images: (prev.images || []).filter((img) => img !== imageUrl)
+  }));
+};
+
+  const handleAddHotel = async () => {
+    if (!newHotelId) return;
+
+    if (!newHotel.name || !newHotel.location) {
+      setError("Hotel name and location are required.");
+      return;
+    }
+
+    setAddSaving(true);
+    try {
+      const hotelRef = doc(db, "hotels", newHotelId);
+      await setDoc(hotelRef, {
+        name: newHotel.name,
+        location: newHotel.location,
+        description: newHotel.description,
+        totalRooms: parseInt(newHotel.totalRooms) || 0,
+        minPrice: parseInt(newHotel.minPrice) || 0,
+        maxPrice: parseInt(newHotel.maxPrice) || 0,
+        availableRooms: parseInt(newHotel.totalRooms) || 0,
+        amenities: newAmenitiesInput
+          .split(",")
+          .map((a) => a.trim())
+          .filter(Boolean),
+        images: newHotel.images || [],
+        createdAt: new Date().toISOString()
+      });
+      closeAddModal();
+      fetchHotels();
+    } catch (err) {
+      console.error("Error adding hotel:", err);
+      setError("Failed to add hotel: " + err.message);
+    } finally {
+      setAddSaving(false);
     }
   };
 
@@ -108,12 +262,17 @@ const Hotel = () => {
   }
 
   return (
-    <div className="hotel">
-      {/* Debug Panel */}
-      <div className="debug-panel">
-        <p><strong>Debug:</strong> {debug}</p>
-        <button className="refresh-btn" onClick={fetchHotels}>
-          🔄 Refresh Data
+    <div className="hotel-page">
+      <div className="hotel-page-actions">
+        <button className="add-hotel-btn" onClick={openAddModal}>
+          ➕ Add Hotel
+        </button>
+        <button 
+          className="refresh-btn" 
+          onClick={fetchHotels}
+          title="Refresh Hotels"
+        >
+          🔄
         </button>
       </div>
 
@@ -176,7 +335,15 @@ const Hotel = () => {
             {hotels.map(hotel => (
               <div key={hotel.id} className="hotel-card">
                 <div className="hotel-card-header">
-                  <div className="hotel-icon">🏨</div>
+                  {hotel.images && hotel.images.length > 0 ? (
+                    <img
+                      src={hotel.images[0]}
+                      alt={hotel.name || "Hotel"}
+                      className="hotel-card-thumbnail"
+                    />
+                  ) : (
+                    <div className="hotel-icon">🏨</div>
+                  )}
                   <div className="hotel-basic-info">
                     <h3>{hotel.name || "No Name"}</h3>
                     <div className="hotel-rating">{renderStars(hotel.rating || 4.0)}</div>
@@ -217,7 +384,7 @@ const Hotel = () => {
                 </div>
                 
                 <div className="hotel-actions">
-                  <button className="edit-btn" onClick={() => setSelectedHotel(hotel)}>✏️ Edit</button>
+                  <button className="edit-btn" onClick={() => openEditModal(hotel)}>✏️ Edit</button>
                   <button className="delete-btn" onClick={() => handleDeleteHotel(hotel.id)}>🗑️ Delete</button>
                 </div>
               </div>
@@ -232,7 +399,7 @@ const Hotel = () => {
           <div className="modal">
             <div className="modal-header">
               <h3>Edit Hotel</h3>
-              <button className="close-modal" onClick={() => setSelectedHotel(null)}>×</button>
+              <button className="close-modal" onClick={closeEditModal}>×</button>
             </div>
             <div className="modal-body">
               <input 
@@ -273,10 +440,162 @@ const Hotel = () => {
                   onChange={(e) => setSelectedHotel({...selectedHotel, maxPrice: parseInt(e.target.value)})}
                 />
               </div>
+
+              {/* Amenities */}
+              <div className="edit-field-group">
+                <label className="edit-field-label">Amenities (comma-separated)</label>
+                <input
+                  type="text"
+                  placeholder="Free WiFi, Pool, Parking, Breakfast"
+                  value={amenitiesInput}
+                  onChange={(e) => setAmenitiesInput(e.target.value)}
+                />
+              </div>
+
+              {/* Images */}
+              <div className="edit-field-group">
+                <label className="edit-field-label">Images</label>
+
+                {selectedHotel.images && selectedHotel.images.length > 0 && (
+                  <div className="image-thumb-grid">
+                    {selectedHotel.images.map((url, idx) => (
+                      <div key={idx} className="image-thumb-wrapper">
+                        <img src={url} alt={`Hotel ${idx + 1}`} className="image-thumb" />
+                        <button
+                          type="button"
+                          className="image-remove-btn"
+                          onClick={() => handleRemoveImage(url)}
+                          title="Remove image"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <label className="upload-btn">
+                  {uploading ? "Uploading..." : "📤 Upload Images"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    onChange={handleImageUpload}
+                    disabled={uploading}
+                    style={{ display: "none" }}
+                  />
+                </label>
+              </div>
             </div>
             <div className="modal-footer">
-              <button className="cancel-btn" onClick={() => setSelectedHotel(null)}>Cancel</button>
-              <button className="save-btn" onClick={handleEditHotel}>Save Changes</button>
+              <button className="cancel-btn" onClick={closeEditModal}>Cancel</button>
+              <button className="save-btn" onClick={handleEditHotel} disabled={saving || uploading}>
+                {saving ? "Saving..." : "Save Changes"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Add Hotel Modal */}
+      {showAddModal && (
+        <div className="modal-overlay">
+          <div className="modal">
+            <div className="modal-header">
+              <h3>Add New Hotel</h3>
+              <button className="close-modal" onClick={closeAddModal}>×</button>
+            </div>
+            <div className="modal-body">
+              <input
+                type="text"
+                placeholder="Hotel Name"
+                value={newHotel.name}
+                onChange={(e) => setNewHotel({ ...newHotel, name: e.target.value })}
+              />
+              <input
+                type="text"
+                placeholder="Location"
+                value={newHotel.location}
+                onChange={(e) => setNewHotel({ ...newHotel, location: e.target.value })}
+              />
+              <textarea
+                placeholder="Description"
+                value={newHotel.description}
+                onChange={(e) => setNewHotel({ ...newHotel, description: e.target.value })}
+                rows="3"
+              />
+              <div className="modal-row">
+                <input
+                  type="number"
+                  placeholder="Total Rooms"
+                  value={newHotel.totalRooms}
+                  onChange={(e) => setNewHotel({ ...newHotel, totalRooms: e.target.value })}
+                />
+                <input
+                  type="number"
+                  placeholder="Min Price (LKR)"
+                  value={newHotel.minPrice}
+                  onChange={(e) => setNewHotel({ ...newHotel, minPrice: e.target.value })}
+                />
+                <input
+                  type="number"
+                  placeholder="Max Price (LKR)"
+                  value={newHotel.maxPrice}
+                  onChange={(e) => setNewHotel({ ...newHotel, maxPrice: e.target.value })}
+                />
+              </div>
+
+              {/* Amenities */}
+              <div className="edit-field-group">
+                <label className="edit-field-label">Amenities (comma-separated)</label>
+                <input
+                  type="text"
+                  placeholder="Free WiFi, Pool, Parking, Breakfast"
+                  value={newAmenitiesInput}
+                  onChange={(e) => setNewAmenitiesInput(e.target.value)}
+                />
+              </div>
+
+              {/* Images */}
+              <div className="edit-field-group">
+                <label className="edit-field-label">Images</label>
+
+                {newHotel.images && newHotel.images.length > 0 && (
+                  <div className="image-thumb-grid">
+                    {newHotel.images.map((url, idx) => (
+                      <div key={idx} className="image-thumb-wrapper">
+                        <img src={url} alt={`Hotel ${idx + 1}`} className="image-thumb" />
+                        <button
+                          type="button"
+                          className="image-remove-btn"
+                          onClick={() => handleRemoveNewImage(url)}
+                          title="Remove image"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <label className="upload-btn">
+                  {addUploading ? "Uploading..." : "📤 Upload Images"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    onChange={handleNewImageUpload}
+                    disabled={addUploading}
+                    style={{ display: "none" }}
+                  />
+                </label>
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button className="cancel-btn" onClick={closeAddModal}>Cancel</button>
+              <button className="save-btn" onClick={handleAddHotel} disabled={addSaving || addUploading}>
+                {addSaving ? "Adding..." : "Add Hotel"}
+              </button>
             </div>
           </div>
         </div>

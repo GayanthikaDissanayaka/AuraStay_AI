@@ -1,21 +1,43 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
-    FlatList,
-    KeyboardAvoidingView,
-    Modal,
-    Platform,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  FlatList,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
+
+const DEV_API_URL = Platform.select({
+  android: 'http://10.0.2.2:5000',
+  ios: 'http://localhost:5000',
+  default: 'http://localhost:5000',
+}) ?? 'http://localhost:5000';
+
+const PROD_API_URL = 'https://your-production-api-url.com';
+
+const ML_API_URL = __DEV__ ? DEV_API_URL : PROD_API_URL;
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+interface Recommendation {
+  place_name: string;
+  location: string;
+  activity: string;
+  recommendation_probability: number;
+}
 
 interface Message {
   id: string;
   text: string;
   sender: 'user' | 'bot';
   timestamp: Date;
+  recommendations?: Recommendation[] | null;
 }
 
 interface ChatbotProps {
@@ -23,43 +45,111 @@ interface ChatbotProps {
   onClose: () => void;
 }
 
+// ---------------------------------------------------------------------------
+// Component
+// ---------------------------------------------------------------------------
 const Chatbot: React.FC<ChatbotProps> = ({ visible, onClose }) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: 'Hello! I\'m your AuraStay AI assistant. How can I help you today?',
+      text: "Hello! I'm your AuraStay AI assistant. I can recommend the best tourism places in Sri Lanka for you, or help with hotel bookings, room service, and more.\n\nTry asking: \"Recommend places to visit\"",
       sender: 'bot',
       timestamp: new Date(),
     },
   ]);
   const [inputText, setInputText] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const flatListRef = useRef<FlatList>(null);
 
-  const botResponses: { [key: string]: string } = {
-    'booking': 'You can book a hotel by going to the Hotels tab and selecting your preferred hotel. Click "Book Now" to proceed with booking.',
-    'room service': 'Room service is available 24/7. Go to your booking details and click on "Housekeeping Services" to request room service.',
-    'food': 'You can order food from the hotel\'s food menu. Select your hotel and browse the Food Menu section.',
-    'qr': 'Your room access QR code is available in your booking details. Go to Bookings tab and click "View Room Access QR".',
+  // -------------------------------------------------------------------------
+  // Send message to the Flask ML API
+  // -------------------------------------------------------------------------
+  const fetchBotResponse = async (userMessage: string) => {
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(`${ML_API_URL}/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: userMessage,
+          // TODO: Replace with real guest profile from Firebase in the future
+          // guest_profile: userProfile,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server error: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      const botMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        text: data.response || "I couldn't process that. Please try again.",
+        sender: 'bot',
+        timestamp: new Date(),
+        recommendations: data.recommendations || null,
+      };
+
+      setMessages(prev => [...prev, botMessage]);
+    } catch (error) {
+      // Fallback — if the API is unreachable, use local FAQ responses
+      const fallbackText = getLocalFallback(userMessage);
+
+      const errorMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        text: fallbackText,
+        sender: 'bot',
+        timestamp: new Date(),
+      };
+
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // -------------------------------------------------------------------------
+  // Local fallback when API is unavailable
+  // -------------------------------------------------------------------------
+  const localFaqResponses: { [key: string]: string } = {
+    'booking': 'You can book a hotel by going to the Hotels tab and selecting your preferred hotel. Click "Book Now" to proceed.',
+    'room service': 'Room service is available 24/7. Go to your booking details and click on "Housekeeping Services".',
+    'food': "You can order food from the hotel's food menu. Select your hotel and browse the Food Menu section.",
+    'qr': 'Your room access QR code is available in your booking details. Go to the Bookings tab and click "View Room Access QR".',
     'checkout': 'Checkout time is 11 AM. You can request late checkout through the housekeeping services.',
     'amenities': 'Hotel amenities include swimming pool, gym, spa, restaurant, and free WiFi. Check the hotel details for more.',
     'cancel': 'You can cancel your booking by contacting support or through your booking details.',
     'support': 'You can reach customer support 24/7 at support@aurastay.com or call +1 234 567 8900.',
-    'default': 'I\'m here to help! You can ask me about booking hotels, room service, food ordering, QR codes, amenities, or customer support.'
   };
 
-  const getBotResponse = (userMessage: string): string => {
-    const lowerMessage = userMessage.toLowerCase();
-    
-    for (const [keyword, response] of Object.entries(botResponses)) {
-      if (lowerMessage.includes(keyword)) {
+  const getLocalFallback = (userMessage: string): string => {
+    const lower = userMessage.toLowerCase();
+
+    // Check if it was a recommendation request
+    const recommendKeywords = ['recommend', 'suggest', 'places', 'visit', 'tourism', 'where should'];
+    for (const kw of recommendKeywords) {
+      if (lower.includes(kw)) {
+        return "⚠️ I'm having trouble connecting to the recommendation service right now. Please make sure the ML API server is running (python app.py in the ml-api folder) and try again.";
+      }
+    }
+
+    // Otherwise try FAQ
+    for (const [keyword, response] of Object.entries(localFaqResponses)) {
+      if (lower.includes(keyword)) {
         return response;
       }
     }
-    
-    return botResponses.default;
+
+    return "I'm here to help! You can ask me to recommend places to visit, or ask about bookings, room service, food, QR codes, amenities, or support.";
   };
 
+  // -------------------------------------------------------------------------
+  // Send user message
+  // -------------------------------------------------------------------------
   const sendMessage = () => {
-    if (!inputText.trim()) return;
+    if (!inputText.trim() || isLoading) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -67,24 +157,54 @@ const Chatbot: React.FC<ChatbotProps> = ({ visible, onClose }) => {
       sender: 'user',
       timestamp: new Date(),
     };
-    
+
     setMessages(prev => [...prev, userMessage]);
-    
-    const botResponseText = getBotResponse(inputText);
-    const botMessage: Message = {
-      id: (Date.now() + 1).toString(),
-      text: botResponseText,
-      sender: 'bot',
-      timestamp: new Date(),
-    };
-    
-    setTimeout(() => {
-      setMessages(prev => [...prev, botMessage]);
-    }, 500);
-    
+    const messageText = inputText;
     setInputText('');
+
+    // Call the API
+    fetchBotResponse(messageText);
   };
 
+  // -------------------------------------------------------------------------
+  // Render a single recommendation card
+  // -------------------------------------------------------------------------
+  const renderRecommendationCard = (rec: Recommendation, index: number) => {
+    const matchPercent = Math.round(rec.recommendation_probability * 100);
+
+    // Pick emoji based on activity type
+    const activityEmoji: { [key: string]: string } = {
+      'Adventure': '🏔️',
+      'Nature': '🌿',
+      'Beach': '🏖️',
+      'Wildlife': '🦁',
+      'Culture': '🏛️',
+      'Food': '🍜',
+    };
+    const emoji = activityEmoji[rec.activity] || '📍';
+
+    return (
+      <View key={index} style={styles.recCard}>
+        <View style={styles.recCardHeader}>
+          <Text style={styles.recEmoji}>{emoji}</Text>
+          <View style={styles.recCardInfo}>
+            <Text style={styles.recName}>{rec.place_name}</Text>
+            <Text style={styles.recLocation}>📍 {rec.location}</Text>
+          </View>
+          <View style={styles.recMatchBadge}>
+            <Text style={styles.recMatchText}>{matchPercent}%</Text>
+          </View>
+        </View>
+        <View style={styles.recActivityTag}>
+          <Text style={styles.recActivityText}>{rec.activity}</Text>
+        </View>
+      </View>
+    );
+  };
+
+  // -------------------------------------------------------------------------
+  // Render a chat message bubble
+  // -------------------------------------------------------------------------
   const renderMessage = ({ item }: { item: Message }) => (
     <View style={[
       styles.messageContainer,
@@ -96,21 +216,37 @@ const Chatbot: React.FC<ChatbotProps> = ({ visible, onClose }) => {
       ]}>
         {item.text}
       </Text>
+
+      {/* Render recommendation cards if present */}
+      {item.recommendations && item.recommendations.length > 0 && (
+        <View style={styles.recsContainer}>
+          {item.recommendations.map((rec, idx) =>
+            renderRecommendationCard(rec, idx)
+          )}
+        </View>
+      )}
+
       <Text style={styles.messageTime}>
         {item.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
       </Text>
     </View>
   );
 
+  // -------------------------------------------------------------------------
+  // Quick question suggestions
+  // -------------------------------------------------------------------------
   const quickQuestions = [
+    'Recommend places to visit',
+    'Best adventure spots',
     'How to book a hotel?',
-    'How to order food?',
     'Room service available?',
     'Where to find QR code?',
-    'Hotel amenities',
     'Contact support',
   ];
 
+  // -------------------------------------------------------------------------
+  // UI
+  // -------------------------------------------------------------------------
   return (
     <Modal
       visible={visible}
@@ -122,12 +258,15 @@ const Chatbot: React.FC<ChatbotProps> = ({ visible, onClose }) => {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.container}
       >
+        {/* Header */}
         <View style={styles.header}>
           <View style={styles.headerLeft}>
             <Text style={styles.botAvatar}>🤖</Text>
             <View>
               <Text style={styles.headerTitle}>Aura AI Assistant</Text>
-              <Text style={styles.headerStatus}>Online</Text>
+              <Text style={styles.headerStatus}>
+                {isLoading ? '⏳ Thinking...' : '🟢 Online'}
+              </Text>
             </View>
           </View>
           <TouchableOpacity onPress={onClose} style={styles.closeButton}>
@@ -135,14 +274,28 @@ const Chatbot: React.FC<ChatbotProps> = ({ visible, onClose }) => {
           </TouchableOpacity>
         </View>
 
+        {/* Messages */}
         <FlatList
+          ref={flatListRef}
           data={messages}
           renderItem={renderMessage}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.messagesList}
           showsVerticalScrollIndicator={false}
+          onContentSizeChange={() =>
+            flatListRef.current?.scrollToEnd({ animated: true })
+          }
         />
 
+        {/* Loading indicator */}
+        {isLoading && (
+          <View style={styles.typingIndicator}>
+            <ActivityIndicator size="small" color="#667eea" />
+            <Text style={styles.typingText}>Aura is thinking...</Text>
+          </View>
+        )}
+
+        {/* Quick questions */}
         <View style={styles.quickQuestionsContainer}>
           <Text style={styles.quickQuestionsTitle}>Quick Questions:</Text>
           <FlatList
@@ -152,7 +305,9 @@ const Chatbot: React.FC<ChatbotProps> = ({ visible, onClose }) => {
             renderItem={({ item }) => (
               <TouchableOpacity
                 style={styles.quickQuestionButton}
-                onPress={() => setInputText(item)}
+                onPress={() => {
+                  setInputText(item);
+                }}
               >
                 <Text style={styles.quickQuestionText}>{item}</Text>
               </TouchableOpacity>
@@ -161,16 +316,22 @@ const Chatbot: React.FC<ChatbotProps> = ({ visible, onClose }) => {
           />
         </View>
 
+        {/* Input */}
         <View style={styles.inputContainer}>
           <TextInput
             style={styles.input}
-            placeholder="Type your message..."
+            placeholder="Ask me anything..."
             placeholderTextColor="#999"
             value={inputText}
             onChangeText={setInputText}
             multiline
+            editable={!isLoading}
           />
-          <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
+          <TouchableOpacity
+            style={[styles.sendButton, isLoading && styles.sendButtonDisabled]}
+            onPress={sendMessage}
+            disabled={isLoading}
+          >
             <Text style={styles.sendButtonText}>Send</Text>
           </TouchableOpacity>
         </View>
@@ -179,6 +340,9 @@ const Chatbot: React.FC<ChatbotProps> = ({ visible, onClose }) => {
   );
 };
 
+// ---------------------------------------------------------------------------
+// Styles
+// ---------------------------------------------------------------------------
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -256,6 +420,80 @@ const styles = StyleSheet.create({
     marginTop: 4,
     alignSelf: 'flex-end',
   },
+
+  // Recommendation cards
+  recsContainer: {
+    marginTop: 12,
+  },
+  recCard: {
+    backgroundColor: '#f0f4ff',
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: '#dde4ff',
+  },
+  recCardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  recEmoji: {
+    fontSize: 28,
+    marginRight: 10,
+  },
+  recCardInfo: {
+    flex: 1,
+  },
+  recName: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#1e3c72',
+  },
+  recLocation: {
+    fontSize: 11,
+    color: '#666',
+    marginTop: 2,
+  },
+  recMatchBadge: {
+    backgroundColor: '#667eea',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 10,
+  },
+  recMatchText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: 'white',
+  },
+  recActivityTag: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#667eea20',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 10,
+    marginTop: 8,
+  },
+  recActivityText: {
+    fontSize: 11,
+    color: '#667eea',
+    fontWeight: '600',
+  },
+
+  // Typing indicator
+  typingIndicator: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+    gap: 8,
+  },
+  typingText: {
+    fontSize: 13,
+    color: '#667eea',
+    fontStyle: 'italic',
+  },
+
+  // Quick questions
   quickQuestionsContainer: {
     padding: 16,
     borderTopWidth: 1,
@@ -278,6 +516,8 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#667eea',
   },
+
+  // Input
   inputContainer: {
     flexDirection: 'row',
     padding: 16,
@@ -302,6 +542,9 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 24,
     justifyContent: 'center',
+  },
+  sendButtonDisabled: {
+    backgroundColor: '#a0aee8',
   },
   sendButtonText: {
     color: 'white',

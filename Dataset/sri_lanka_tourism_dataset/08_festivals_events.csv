@@ -1,0 +1,21 @@
+event_id,name,location,month,category,description
+EVT001,Esala Perahera,Kandy,July/August,Religious/Cultural,"Grand procession of dancers, drummers and illuminated elephants honouring the Sacred Tooth Relic."
+EVT002,Sinhala & Tamil New Year,Nationwide,April,Cultural,"Traditional New Year celebrated with games, sweets and family rituals across the island."
+EVT003,Vesak Festival,Nationwide,May,Religious,"Buddhist festival marking the birth, enlightenment and passing of the Buddha, with lanterns and pandals."
+EVT004,Poson Festival,Anuradhapura / Mihintale,June,Religious,"Commemorates the introduction of Buddhism to Sri Lanka, with major observances at Mihintale."
+EVT005,Kataragama Festival,Kataragama,July/August,Religious,Multi-faith festival featuring fire-walking and elaborate processions honouring the deity Kataragama.
+EVT006,Nallur Festival,Jaffna,August,Religious/Cultural,25-day Hindu festival at Nallur Kandaswamy Kovil featuring chariot processions.
+EVT007,Galle Literary Festival,Galle,January,Cultural,International literary festival hosted within the historic Galle Fort.
+EVT008,Negombo Beach Music Festival,Negombo,December,Music/Entertainment,Beachside music festival featuring local and international DJs and bands.
+EVT009,Arugam Bay Surf Festival,Arugam Bay,July,Sports,Surf competition and beach festival held during the east coast's peak surf season.
+EVT010,Colombo Food Festival,Colombo,September,Food,Culinary showcase featuring Sri Lankan and international cuisine from top chefs and restaurants.
+EVT011,Duruthu Perahera,Colombo (Kelaniya),January,Religious/Cultural,"Perahera commemorating the Buddha's first visit to Sri Lanka, held at Kelaniya Temple."
+EVT012,Navam Perahera,Colombo,February,Religious/Cultural,"One of Colombo's grandest peraheras, held at Gangaramaya Temple."
+EVT013,Deepavali,Jaffna / Colombo,October/November,Religious,"Hindu festival of lights celebrated with oil lamps, sweets and family gatherings."
+EVT014,Christmas,Nationwide,December,Religious/Cultural,"Widely celebrated across the island with decorations, carols and festive meals."
+EVT015,Hikkaduwa Beach Festival,Hikkaduwa,August,Music/Entertainment,Beach party and cultural showcase celebrating Hikkaduwa's surf and coral reef heritage.
+EVT016,Ramadan / Eid Celebrations,Nationwide,Varies (Lunar Calendar),Religious,"Observed by Sri Lanka's Muslim community with fasting, prayer and festive gatherings at Eid."
+EVT017,Ella Flower Festival,Ella,March,Cultural,Community festival celebrating the hill country's flowering season with local crafts and food stalls.
+EVT018,Mahiyangana Perahera,Mahiyangana,September,Religious/Cultural,"Perahera honouring the ancient Mahiyangana Stupa, one of the earliest Buddhist sites."
+EVT019,Trincomalee Kite Festival,Trincomalee,June,Sports/Entertainment,"Coastal kite-flying festival held during the dry, windy inter-monsoon period."
+EVT020,Sigiriya Cultural Pageant,Sigiriya,November,Cultural,Evening cultural show recreating royal court life of the ancient Sigiriya kingdom.

@@ -1,0 +1,554 @@
+/* ================================
+   HOTEL MENU MANAGEMENT UI
+   ================================ */
+
+
+.menu-management {
+
+  padding: 30px;
+  min-height: 100vh;
+  background: #f8fafc;
+  font-family: "Segoe UI", Arial, sans-serif;
+
+}
+
+
+
+/* ================================
+   HEADER
+   ================================ */
+
+
+.menu-header {
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+
+}
+
+
+.menu-header h1 {
+
+  margin:0;
+  font-size:30px;
+  color:#1e293b;
+
+}
+
+
+.menu-header p {
+
+  margin-top:8px;
+  color:#64748b;
+  font-size:15px;
+
+}
+
+
+
+
+
+/* ADD FOOD BUTTON */
+
+
+.add-btn {
+
+  background:#0f766e;
+  color:white;
+  border:none;
+  padding:13px 25px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+
+}
+
+
+.add-btn:hover {
+
+  background:#115e59;
+  transform:translateY(-2px);
+
+}
+
+
+
+
+
+/* ================================
+   FORM CARD
+   ================================ */
+
+
+.food-form {
+
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  margin-bottom:35px;
+  animation:slideDown .3s ease;
+
+}
+
+
+
+@keyframes slideDown {
+
+from{
+
+opacity:0;
+transform:translateY(-20px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+
+
+.food-form h2 {
+
+  margin-bottom:25px;
+  color:#1e293b;
+
+}
+
+
+
+
+
+.food-form input,
+.food-form textarea,
+.food-form select {
+
+
+width:100%;
+padding:13px;
+margin-bottom:15px;
+border:1px solid #cbd5e1;
+border-radius:10px;
+font-size:14px;
+outline:none;
+transition:.3s;
+
+}
+
+
+
+.food-form input:focus,
+.food-form textarea:focus,
+.food-form select:focus {
+
+border-color:#0f766e;
+box-shadow:0 0 0 3px rgba(15,118,110,0.15);
+
+}
+
+
+
+
+.food-form textarea {
+
+height:100px;
+resize:none;
+
+}
+
+
+
+
+.food-form label {
+
+display:block;
+font-weight:600;
+margin-bottom:8px;
+color:#334155;
+
+}
+
+
+
+
+
+/* ================================
+   ALLERGY SECTION
+   ================================ */
+
+
+.food-form h4 {
+
+margin:15px 0 10px;
+color:#334155;
+
+}
+
+
+
+.allergy-container {
+
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:20px;
+
+}
+
+
+
+.allergy-container label {
+
+
+background:#f1f5f9;
+padding:10px 15px;
+border-radius:10px;
+display:flex;
+align-items:center;
+gap:8px;
+cursor:pointer;
+font-size:14px;
+
+}
+
+
+
+.allergy-container input {
+
+width:auto;
+margin:0;
+
+}
+
+
+
+
+
+/* ================================
+   IMAGE PREVIEW
+   ================================ */
+
+
+.preview-image {
+
+width:220px;
+height:150px;
+object-fit:cover;
+border-radius:15px;
+margin:15px 0;
+border:3px solid #e2e8f0;
+
+}
+
+
+
+
+
+/* ================================
+   FORM BUTTONS
+   ================================ */
+
+
+.save-btn {
+
+background:#16a34a;
+color:white;
+border:none;
+padding:13px 25px;
+border-radius:10px;
+font-weight:600;
+cursor:pointer;
+margin-right:12px;
+
+}
+
+
+.save-btn:hover {
+
+background:#15803d;
+
+}
+
+
+
+
+.cancel-btn {
+
+background:#64748b;
+color:white;
+border:none;
+padding:13px 25px;
+border-radius:10px;
+font-weight:600;
+cursor:pointer;
+
+}
+
+
+.cancel-btn:hover {
+
+background:#475569;
+
+}
+
+
+
+
+
+/* ================================
+   SUCCESS MESSAGE
+   ================================ */
+
+
+.success-popup {
+
+
+position:fixed;
+top:25px;
+right:30px;
+background:white;
+padding:18px 25px;
+border-radius:15px;
+display:flex;
+align-items:center;
+gap:15px;
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+z-index:999;
+animation:popup .4s ease;
+
+
+}
+
+
+
+@keyframes popup {
+
+from{
+
+opacity:0;
+transform:translateX(50px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateX(0);
+
+}
+
+}
+
+
+
+.check {
+
+
+height:45px;
+width:45px;
+background:#16a34a;
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:25px;
+font-weight:bold;
+
+
+}
+
+
+
+
+.success-popup p {
+
+margin:0;
+font-weight:600;
+color:#1e293b;
+
+}
+
+
+
+
+
+
+/* ================================
+   MENU TABLE
+   ================================ */
+
+
+.menu-table {
+
+
+width:100%;
+background:white;
+border-collapse:collapse;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,.06);
+
+
+}
+
+
+
+.menu-table th {
+
+
+background:#0f172a;
+color:white;
+padding:16px;
+text-align:left;
+font-size:14px;
+
+
+}
+
+
+
+.menu-table td {
+
+
+padding:15px;
+border-bottom:1px solid #e2e8f0;
+color:#334155;
+
+
+}
+
+
+
+.menu-table tr:hover {
+
+
+background:#f8fafc;
+
+
+}
+
+
+
+
+.food-image {
+
+
+width:80px;
+height:80px;
+object-fit:cover;
+border-radius:12px;
+
+
+}
+
+
+
+
+
+
+/* ================================
+   ACTION BUTTONS
+   ================================ */
+
+
+.edit-btn {
+
+
+background:#2563eb;
+color:white;
+border:none;
+padding:9px 16px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+margin-right:8px;
+
+
+}
+
+
+
+.edit-btn:hover {
+
+
+background:#1d4ed8;
+
+
+}
+
+
+
+
+.delete-btn {
+
+
+background:#dc2626;
+color:white;
+border:none;
+padding:9px 16px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+
+
+}
+
+
+
+.delete-btn:hover {
+
+
+background:#b91c1c;
+
+
+}
+
+
+
+
+
+
+/* ================================
+   RESPONSIVE DESIGN
+   ================================ */
+
+
+@media(max-width:900px){
+
+
+.menu-header {
+
+flex-direction:column;
+align-items:flex-start;
+gap:20px;
+
+}
+
+
+
+.menu-table {
+
+display:block;
+overflow-x:auto;
+
+}
+
+
+.food-form {
+
+padding:20px;
+
+}
+
+
+}

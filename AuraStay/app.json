@@ -7,18 +7,12 @@
     "icon": "./assets/images/icon.png",
     "scheme": "aurastay",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.aurastay.app"
     },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
-      },
-      "edgeToEdgeEnabled": true,
+      "package": "com.aurastay.app",
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -44,6 +38,19 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "ad7ca8d2-223f-40c1-af72-d235e8c54e49"
+      }
+    },
+    "owner": "manmali",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ad7ca8d2-223f-40c1-af72-d235e8c54e49"
     }
   }
 }

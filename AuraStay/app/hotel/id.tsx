@@ -3,7 +3,6 @@ import { doc, getDoc } from 'firebase/firestore';
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Dimensions,
   Image,
   ScrollView,
@@ -20,17 +19,30 @@ interface Hotel {
   id: string;
   name: string;
   location: string;
-  price: number;
-  rating: number;
-  image: string;
+  city: string;
+  country: string;
   description: string;
-  amenities?: string[];
+  minPrice: number;
+  maxPrice: number;
+  rating: number;
+  totalRooms: number;
+  availableRooms: number;
+  amenities: string[];
+  images: string[];
+  image: string;
+  phone: string;
+  email: string;
+  adminName: string;
+  hotelType: string;
+  category: string;
+  currency: string;
 }
 
 export default function HotelDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [hotel, setHotel] = useState<Hotel | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (id) {
@@ -40,35 +52,60 @@ export default function HotelDetailScreen() {
 
   const fetchHotelDetails = async () => {
     try {
-      console.log('Fetching hotel details for ID:', id);
+      setLoading(true);
+      setError(null);
+      console.log('🔍 Fetching hotel details for ID:', id);
+
       const hotelDoc = await getDoc(doc(db, 'hotels', id));
-      
-      if (hotelDoc.exists()) {
-        setHotel({
-          id: hotelDoc.id,
-          ...hotelDoc.data()
-        } as Hotel);
-      } else {
-        console.log('Hotel not found');
-        Alert.alert('Error', 'Hotel not found');
+
+      if (!hotelDoc.exists()) {
+        console.log('⚠️ Hotel not found');
+        setError('Hotel not found');
+        setLoading(false);
+        return;
       }
-    } catch (error) {
-      console.error('Error fetching hotel details:', error);
-      Alert.alert('Error', 'Failed to load hotel details');
+
+      const data = hotelDoc.data();
+      console.log('✅ Hotel details loaded:', data);
+
+      const hotelData: Hotel = {
+        id: hotelDoc.id,
+        name: data.name || 'Unnamed Hotel',
+        location: data.location || `${data.city || ''}, ${data.country || ''}`.trim() || 'Unknown location',
+        city: data.city || '',
+        country: data.country || '',
+        description: data.description || 'No description available.',
+        minPrice: data.minPrice || 0,
+        maxPrice: data.maxPrice || 0,
+        rating: data.rating || 0,
+        totalRooms: data.totalRooms || 0,
+        availableRooms: data.availableRooms || 0,
+        amenities: data.amenities || [],
+        images: data.images || [],
+        image: data.image || (data.images && data.images.length > 0 ? data.images[0] : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500'),
+        phone: data.phone || 'Not provided',
+        email: data.email || 'Not provided',
+        adminName: data.adminName || 'Admin',
+        hotelType: data.hotelType || 'Standard',
+        category: data.category || 'Mid-Range',
+        currency: data.currency || 'LKR',
+      };
+
+      setHotel(hotelData);
+    } catch (error: any) {
+      console.error('❌ Error fetching hotel details:', error);
+      setError(error.message || 'Failed to load hotel details.');
     } finally {
       setLoading(false);
     }
   };
 
   const handleBookNow = () => {
-    // Show alert instead of navigating
-    Alert.alert(
-      'Coming Soon',
-      'Booking feature will be available soon!',
-      [{ text: 'OK', onPress: () => console.log('OK Pressed') }]
-    );
+    // Navigate to booking page
+    router.push(`/booking/${id}` as any);
   };
 
+  // --- Loading State ---
   if (loading) {
     return (
       <View style={styles.centerContainer}>
@@ -78,52 +115,80 @@ export default function HotelDetailScreen() {
     );
   }
 
-  if (!hotel) {
+  // --- Error State ---
+  if (error || !hotel) {
     return (
       <View style={styles.centerContainer}>
-        <Text style={styles.errorText}>Hotel not found</Text>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-          <Text style={styles.backButtonText}>Go Back</Text>
+        <Text style={styles.errorText}>❌ {error || 'Hotel not found'}</Text>
+        <TouchableOpacity onPress={() => router.back()} style={styles.errorBackButton}>
+          <Text style={styles.errorBackButtonText}>Go Back</Text>
         </TouchableOpacity>
       </View>
     );
   }
 
+  // --- Main Render ---
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-      <Image
-        source={{ uri: hotel.image || 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500' }}
-        style={styles.hotelImage}
-      />
-      
+      {/* Hotel Image */}
+      <Image source={{ uri: hotel.image }} style={styles.hotelImage} />
+
+      {/* Back Button */}
       <TouchableOpacity onPress={() => router.back()} style={styles.backButtonIcon}>
         <Text style={styles.backButtonIconText}>←</Text>
       </TouchableOpacity>
 
       <View style={styles.contentContainer}>
-        <Text style={styles.hotelName}>{hotel.name}</Text>
-        
-        <View style={styles.locationContainer}>
-          <Text style={styles.locationText}>📍 {hotel.location}</Text>
+        {/* Hotel Name & Rating */}
+        <View style={styles.headerRow}>
+          <Text style={styles.hotelName}>{hotel.name}</Text>
+          <View style={styles.ratingBadge}>
+            <Text style={styles.ratingBadgeText}>⭐ {hotel.rating.toFixed(1)}</Text>
+          </View>
         </View>
 
-        <View style={styles.ratingContainer}>
-          <Text style={styles.ratingText}>⭐ {hotel.rating} / 5</Text>
+        {/* Location */}
+        <Text style={styles.locationText}>📍 {hotel.location}</Text>
+
+        {/* Hotel Type */}
+        <View style={styles.typeContainer}>
+          <Text style={styles.typeText}>🏷️ {hotel.hotelType} • {hotel.category}</Text>
         </View>
 
+        {/* Price Range */}
         <View style={styles.priceContainer}>
           <Text style={styles.priceLabel}>Price per night</Text>
-          <Text style={styles.priceValue}>${hotel.price}</Text>
+          <Text style={styles.priceValue}>
+            {hotel.currency} {hotel.minPrice.toLocaleString()} - {hotel.maxPrice.toLocaleString()}
+          </Text>
         </View>
 
+        {/* Room Availability */}
+        <View style={styles.infoRow}>
+          <View style={styles.infoItem}>
+            <Text style={styles.infoLabel}>Total Rooms</Text>
+            <Text style={styles.infoValue}>{hotel.totalRooms}</Text>
+          </View>
+          <View style={styles.infoItem}>
+            <Text style={styles.infoLabel}>Available</Text>
+            <Text style={styles.infoValue}>{hotel.availableRooms}</Text>
+          </View>
+          <View style={styles.infoItem}>
+            <Text style={styles.infoLabel}>Type</Text>
+            <Text style={styles.infoValue}>{hotel.hotelType}</Text>
+          </View>
+        </View>
+
+        {/* Description */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Description</Text>
-          <Text style={styles.descriptionText}>{hotel.description || 'No description available.'}</Text>
+          <Text style={styles.sectionTitle}>📋 About This Hotel</Text>
+          <Text style={styles.descriptionText}>{hotel.description}</Text>
         </View>
 
+        {/* Amenities */}
         {hotel.amenities && hotel.amenities.length > 0 && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Amenities</Text>
+            <Text style={styles.sectionTitle}>✨ Amenities</Text>
             <View style={styles.amenitiesContainer}>
               {hotel.amenities.map((amenity, index) => (
                 <View key={index} style={styles.amenityBadge}>
@@ -134,9 +199,30 @@ export default function HotelDetailScreen() {
           </View>
         )}
 
+        {/* Contact Information */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>📞 Contact</Text>
+          <View style={styles.contactItem}>
+            <Text style={styles.contactLabel}>Phone:</Text>
+            <Text style={styles.contactValue}>{hotel.phone}</Text>
+          </View>
+          <View style={styles.contactItem}>
+            <Text style={styles.contactLabel}>Email:</Text>
+            <Text style={styles.contactValue}>{hotel.email}</Text>
+          </View>
+          <View style={styles.contactItem}>
+            <Text style={styles.contactLabel}>Admin:</Text>
+            <Text style={styles.contactValue}>{hotel.adminName}</Text>
+          </View>
+        </View>
+
+        {/* Book Now Button */}
         <TouchableOpacity style={styles.bookButton} onPress={handleBookNow}>
-          <Text style={styles.bookButtonText}>Book Now</Text>
+          <Text style={styles.bookButtonText}>📅 Book Now</Text>
         </TouchableOpacity>
+
+        {/* Bottom Spacer */}
+        <View style={{ height: 40 }} />
       </View>
     </ScrollView>
   );
@@ -151,11 +237,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 20,
     backgroundColor: '#fff',
   },
   hotelImage: {
     width: width,
-    height: 300,
+    height: 280,
   },
   backButtonIcon: {
     position: 'absolute',
@@ -177,74 +264,126 @@ const styles = StyleSheet.create({
   contentContainer: {
     padding: 20,
   },
-  hotelName: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 10,
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
   },
-  locationContainer: {
-    marginBottom: 10,
+  hotelName: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    color: '#1e3c72',
+    flex: 1,
+  },
+  ratingBadge: {
+    backgroundColor: '#f59e0b',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+  },
+  ratingBadgeText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 'bold',
   },
   locationText: {
     fontSize: 16,
     color: '#666',
+    marginBottom: 8,
   },
-  ratingContainer: {
+  typeContainer: {
     marginBottom: 15,
   },
-  ratingText: {
-    fontSize: 16,
-    color: '#f59e0b',
+  typeText: {
+    fontSize: 14,
+    color: '#888',
   },
   priceContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 15,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: '#eee',
-    marginBottom: 20,
+    backgroundColor: '#f0f4ff',
+    padding: 15,
+    borderRadius: 12,
+    marginBottom: 15,
   },
   priceLabel: {
-    fontSize: 16,
+    fontSize: 14,
     color: '#666',
+    marginBottom: 4,
   },
   priceValue: {
-    fontSize: 28,
+    fontSize: 22,
     fontWeight: 'bold',
     color: '#667eea',
+  },
+  infoRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    backgroundColor: '#f8f9fa',
+    padding: 15,
+    borderRadius: 12,
+    marginBottom: 20,
+  },
+  infoItem: {
+    alignItems: 'center',
+  },
+  infoLabel: {
+    fontSize: 12,
+    color: '#999',
+    marginBottom: 4,
+  },
+  infoValue: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#1e3c72',
   },
   section: {
     marginBottom: 20,
   },
   sectionTitle: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: '#1e3c72',
     marginBottom: 10,
   },
   descriptionText: {
-    fontSize: 16,
-    color: '#666',
-    lineHeight: 24,
+    fontSize: 15,
+    color: '#555',
+    lineHeight: 22,
   },
   amenitiesContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
   amenityBadge: {
-    backgroundColor: '#f0f0f0',
+    backgroundColor: '#f0f4f8',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
-    marginRight: 10,
-    marginBottom: 10,
+    marginRight: 8,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: '#d0dce8',
   },
   amenityText: {
-    fontSize: 14,
+    fontSize: 13,
+    color: '#444',
+  },
+  contactItem: {
+    flexDirection: 'row',
+    paddingVertical: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f0f0f0',
+  },
+  contactLabel: {
+    fontSize: 15,
     color: '#666',
+    width: 70,
+    fontWeight: '500',
+  },
+  contactValue: {
+    fontSize: 15,
+    color: '#333',
+    flex: 1,
   },
   bookButton: {
     backgroundColor: '#667eea',
@@ -252,7 +391,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     marginTop: 10,
-    marginBottom: 30,
   },
   bookButtonText: {
     color: '#fff',
@@ -269,13 +407,13 @@ const styles = StyleSheet.create({
     color: '#999',
     marginBottom: 20,
   },
-  backButton: {
+  errorBackButton: {
     backgroundColor: '#667eea',
     paddingHorizontal: 30,
     paddingVertical: 12,
     borderRadius: 25,
   },
-  backButtonText: {
+  errorBackButtonText: {
     color: '#fff',
     fontSize: 16,
     fontWeight: '600',

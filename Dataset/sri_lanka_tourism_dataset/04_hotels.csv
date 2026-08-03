@@ -1,0 +1,187 @@
+hotel_id,hotel_name,hotel_category,location,latitude,longitude,star_rating,price_range_lkr,available_services,room_types,family_friendly,pet_friendly,swimming_pool,spa,restaurant,gym,airport_pickup,wifi,parking,rating
+HTL0001,Palm Grove Villas,Medium-Range,Colombo,6.91448,79.84957,3,7000-15000,Room Service;Currency Exchange,Family Suite;Superior;Standard;Triple,True,True,True,True,True,False,False,True,False,3.9
+HTL0002,Golden Sands Retreat,Medium-Range,Colombo,6.92192,79.86058,3,7000-15000,Airport Pickup;Tour Desk,Superior;Family Suite;Twin,False,False,True,True,True,True,True,True,True,3.7
+HTL0003,Amber Residency,Upper Mid-Range,Colombo,6.93183,79.85596,4,15000-28000,Bicycle Rental;Tour Desk,Triple;Standard;Deluxe,True,False,True,False,True,True,True,True,True,4.4
+HTL0004,Spice Garden Inn,Medium-Range,Colombo,6.9256,79.8711,2,3500-7000,Room Service;Bicycle Rental;Airport Pickup;Laundry,Twin;Deluxe;Superior;Triple,False,False,True,True,True,False,True,True,False,4.6
+HTL0005,Hillcrest Hotel,Upper Mid-Range,Colombo,6.90857,79.8513,4,15000-28000,Room Service;Laundry;Currency Exchange,Standard;Triple;Deluxe,False,False,True,True,True,False,False,True,False,4.1
+HTL0006,Emerald Retreat,Upper Mid-Range,Colombo,6.93563,79.87701,4,15000-28000,Tour Desk;Airport Pickup,Superior;Twin,True,True,True,False,False,False,True,True,False,4.4
+HTL0007,Serendib Inn,Medium-Range,Negombo,7.20877,79.83708,3,7000-15000,Room Service;Bicycle Rental;Tour Desk,Twin;Family Suite;Superior;Standard,True,False,True,False,True,False,False,True,False,4.2
+HTL0008,Serendib Villas,Medium-Range,Negombo,7.19259,79.8337,3,7000-15000,Laundry;Tour Desk;Airport Pickup,Triple;Deluxe;Twin,True,False,True,False,True,False,False,True,True,4.5
+HTL0009,Sapphire Hotel,Medium-Range,Negombo,7.2096,79.8255,2,3500-7000,Tour Desk;Bicycle Rental;Laundry,Standard;Triple;Twin,False,False,False,False,False,True,True,True,False,4.6
+HTL0010,Breeze Retreat,Medium-Range,Negombo,7.19907,79.83089,2,3500-7000,Tour Desk;Currency Exchange;Laundry;Bicycle Rental,Family Suite;Twin;Superior,True,False,True,False,False,False,False,True,False,4.5
+HTL0011,Lakeview Inn,Medium-Range,Negombo,7.1891,79.82868,3,7000-15000,Bicycle Rental;Room Service,Family Suite;Deluxe;Triple;Twin,False,False,False,True,True,False,False,True,False,4.3
+HTL0012,Kandyan Boutique Stay,Medium-Range,Negombo,7.19676,79.8289,3,7000-15000,Airport Pickup;Bicycle Rental;Currency Exchange,Superior;Deluxe,True,True,True,False,True,False,False,True,True,4.6
+HTL0013,Jungle Retreat Resort,Medium-Range,Bentota,6.41079,80.01112,3,7000-15000,Tour Desk;Airport Pickup;Laundry,Twin;Triple;Superior;Standard,False,False,False,True,True,False,False,True,False,4.0
+HTL0014,Ceylon Boutique Stay,Medium-Range,Bentota,6.42974,80.00266,3,7000-15000,Bicycle Rental;Tour Desk,Twin;Family Suite,False,False,False,True,True,False,True,True,False,3.7
+HTL0015,Spice Garden Hotel,Upper Mid-Range,Bentota,6.43757,79.99544,4,15000-28000,Airport Pickup;Tour Desk;Room Service,Family Suite;Deluxe;Triple;Twin,True,True,True,False,False,True,True,True,True,4.7
+HTL0016,Breeze Boutique Stay,Medium-Range,Bentota,6.40948,79.99698,3,7000-15000,Bicycle Rental;Currency Exchange;Room Service,Twin;Family Suite,False,False,True,True,False,True,False,True,False,4.2
+HTL0017,Heritage Inn,Medium-Range,Bentota,6.42947,80.00532,2,3500-7000,Room Service;Currency Exchange;Bicycle Rental;Laundry,Triple;Twin,True,True,True,False,True,True,True,True,True,4.4
+HTL0018,Palm Grove Guesthouse,Medium-Range,Bentota,6.42327,79.9806,3,7000-15000,Bicycle Rental;Room Service;Airport Pickup,Family Suite;Triple;Superior;Deluxe,True,False,False,True,True,False,True,True,True,3.8
+HTL0019,Lakeview Inn,Medium-Range,Kalutara,6.57675,79.95522,3,7000-15000,Tour Desk;Airport Pickup;Laundry;Room Service,Twin;Superior;Standard;Family Suite,False,False,True,False,False,False,True,True,True,3.7
+HTL0020,Tea Valley Hotel,Medium-Range,Kalutara,6.59124,79.96353,2,3500-7000,Laundry;Room Service;Tour Desk;Currency Exchange,Twin;Superior;Triple,True,True,True,True,False,True,True,True,False,4.3
+HTL0021,Cinnamon Retreat,Medium-Range,Kalutara,6.57964,79.98016,3,7000-15000,Airport Pickup;Room Service;Bicycle Rental;Tour Desk,Family Suite;Superior,True,False,False,True,True,True,True,True,True,4.5
+HTL0022,Jungle Retreat Boutique Stay,Upper Mid-Range,Kalutara,6.58963,79.95019,4,15000-28000,Laundry;Room Service;Bicycle Rental;Airport Pickup,Triple;Deluxe;Standard;Superior,True,False,False,True,True,True,False,True,True,4.1
+HTL0023,Heritage Boutique Stay,Medium-Range,Galle,6.03757,80.20711,2,3500-7000,Airport Pickup;Laundry,Triple;Standard;Superior;Family Suite,False,True,True,True,True,True,True,True,False,4.3
+HTL0024,Golden Sands Villas,Upper Mid-Range,Galle,6.04334,80.20743,4,15000-28000,Currency Exchange;Laundry;Airport Pickup;Bicycle Rental,Standard;Deluxe;Family Suite;Triple,True,False,False,False,False,False,True,True,False,4.3
+HTL0025,Kandyan Villas,Upper Mid-Range,Galle,6.04096,80.2124,4,15000-28000,Room Service;Laundry,Twin;Superior,True,False,True,False,True,False,False,True,True,4.5
+HTL0026,Palm Grove Villas,Medium-Range,Galle,6.04043,80.23687,3,7000-15000,Bicycle Rental;Airport Pickup;Room Service;Currency Exchange,Deluxe;Family Suite;Standard;Triple,True,True,False,True,False,False,False,True,False,3.9
+HTL0027,Tea Valley Residency,Medium-Range,Galle,6.03671,80.22198,2,3500-7000,Laundry;Room Service;Tour Desk;Airport Pickup,Twin;Family Suite;Deluxe;Superior,False,True,True,False,False,True,True,True,False,4.4
+HTL0028,Hillcrest Villas,Medium-Range,Unawatuna,6.00722,80.2682,3,7000-15000,Currency Exchange;Tour Desk;Room Service;Airport Pickup,Superior;Deluxe,True,False,True,True,True,False,True,True,False,4.7
+HTL0029,Amber Residency,Medium-Range,Unawatuna,5.99528,80.24481,3,7000-15000,Airport Pickup;Room Service,Twin;Triple,False,False,False,False,False,False,True,True,True,4.4
+HTL0030,Cinnamon Boutique Stay,Medium-Range,Unawatuna,6.02958,80.26352,3,7000-15000,Laundry;Bicycle Rental;Tour Desk,Family Suite;Superior;Triple,False,True,False,True,True,True,True,True,True,4.2
+HTL0031,Ocean View Villas,Medium-Range,Unawatuna,6.02348,80.23922,3,7000-15000,Room Service;Bicycle Rental,Standard;Deluxe;Superior;Triple,False,True,True,False,True,True,True,True,False,4.6
+HTL0032,Serendib Villas,Medium-Range,Unawatuna,5.99764,80.25565,2,3500-7000,Bicycle Rental;Laundry;Currency Exchange;Room Service,Standard;Triple;Deluxe;Twin,True,False,True,False,False,False,True,True,False,4.5
+HTL0033,Lakeview Residency,Upper Mid-Range,Mirissa,5.96548,80.46117,4,15000-28000,Tour Desk;Currency Exchange;Laundry;Airport Pickup,Triple;Deluxe;Twin,False,False,True,False,True,False,True,True,True,4.1
+HTL0034,Ceylon Inn,Medium-Range,Mirissa,5.95116,80.4501,2,3500-7000,Bicycle Rental;Tour Desk;Laundry;Room Service,Deluxe;Superior,False,True,False,True,True,False,True,True,False,4.2
+HTL0035,Kandyan Guesthouse,Medium-Range,Mirissa,5.95908,80.44638,2,3500-7000,Airport Pickup;Bicycle Rental;Tour Desk,Superior;Twin,True,True,True,True,True,False,True,True,True,3.9
+HTL0036,Kandyan Boutique Stay,Upper Mid-Range,Mirissa,5.94125,80.45592,4,15000-28000,Airport Pickup;Currency Exchange,Triple;Standard;Twin;Deluxe,False,False,False,False,True,False,True,True,True,4.1
+HTL0037,Tea Valley Guesthouse,Medium-Range,Mirissa,5.9486,80.4486,3,7000-15000,Room Service;Bicycle Rental;Currency Exchange;Tour Desk,Deluxe;Superior;Triple,True,False,False,False,True,False,False,True,False,4.1
+HTL0038,Palm Grove Inn,Medium-Range,Mirissa,5.93289,80.46332,2,3500-7000,Currency Exchange;Laundry;Airport Pickup,Triple;Superior,True,True,True,False,False,True,True,True,True,4.2
+HTL0039,Tea Valley Inn,Medium-Range,Tangalle,6.01575,80.79685,2,3500-7000,Airport Pickup;Bicycle Rental;Currency Exchange,Superior;Twin;Family Suite;Triple,False,True,True,False,True,True,True,True,False,4.7
+HTL0040,Lakeview Resort,Medium-Range,Tangalle,6.01037,80.79285,3,7000-15000,Bicycle Rental;Currency Exchange;Laundry;Room Service,Twin;Standard,True,False,False,True,True,True,False,True,True,4.0
+HTL0041,Sapphire Inn,Medium-Range,Tangalle,6.0255,80.77567,3,7000-15000,Airport Pickup;Currency Exchange;Bicycle Rental;Room Service,Twin;Triple;Family Suite,True,False,True,True,True,False,True,True,True,3.8
+HTL0042,Jungle Retreat Hotel,Medium-Range,Tangalle,6.01766,80.77898,3,7000-15000,Room Service;Currency Exchange;Airport Pickup;Bicycle Rental,Triple;Twin;Family Suite,False,False,True,False,True,False,False,True,False,4.2
+HTL0043,Ceylon Residency,Medium-Range,Tangalle,6.00673,80.8132,3,7000-15000,Room Service;Airport Pickup,Twin;Deluxe;Triple,True,False,True,True,False,False,True,True,True,3.7
+HTL0044,Misty Mountain Hotel,Medium-Range,Tangalle,6.01709,80.80599,3,7000-15000,Laundry;Tour Desk;Room Service;Currency Exchange,Triple;Family Suite,True,False,True,True,True,False,True,True,True,3.8
+HTL0045,Heritage Retreat,Medium-Range,Tangalle,6.01439,80.80086,3,7000-15000,Airport Pickup;Currency Exchange,Twin;Superior,False,True,False,True,True,False,False,True,True,4.7
+HTL0046,Spice Garden Boutique Stay,Medium-Range,Hikkaduwa,6.15121,80.10553,3,7000-15000,Laundry;Bicycle Rental;Currency Exchange,Triple;Superior,True,True,False,False,True,False,True,True,True,4.8
+HTL0047,Emerald Retreat,Medium-Range,Hikkaduwa,6.13966,80.09817,3,7000-15000,Airport Pickup;Currency Exchange;Laundry;Tour Desk,Standard;Family Suite;Triple;Superior,True,False,False,False,True,False,False,True,False,4.0
+HTL0048,Kandyan Inn,Medium-Range,Hikkaduwa,6.13475,80.11888,2,3500-7000,Currency Exchange;Room Service;Bicycle Rental,Family Suite;Superior;Deluxe,False,False,False,True,True,False,False,True,True,4.3
+HTL0049,Lakeview Villas,Upper Mid-Range,Hikkaduwa,6.15402,80.1203,4,15000-28000,Laundry;Tour Desk;Airport Pickup;Bicycle Rental,Superior;Deluxe;Family Suite,True,False,True,True,True,True,True,True,True,3.9
+HTL0050,Palm Grove Residency,Medium-Range,Hikkaduwa,6.12577,80.11093,3,7000-15000,Room Service;Currency Exchange;Bicycle Rental;Laundry,Triple;Family Suite;Twin;Standard,True,True,True,True,False,False,True,True,True,4.0
+HTL0051,Amber Residency,Medium-Range,Hikkaduwa,6.15833,80.08895,3,7000-15000,Tour Desk;Bicycle Rental,Superior;Deluxe;Triple,False,False,True,False,True,True,True,True,True,3.9
+HTL0052,Tea Valley Guesthouse,Medium-Range,Arugam Bay,6.82266,81.84564,3,7000-15000,Tour Desk;Room Service;Currency Exchange,Deluxe;Twin;Standard,True,False,False,False,False,False,True,True,True,3.8
+HTL0053,Cinnamon Residency,Medium-Range,Arugam Bay,6.84298,81.84967,2,3500-7000,Airport Pickup;Currency Exchange;Tour Desk;Room Service,Standard;Family Suite,False,False,True,False,True,True,True,True,False,3.9
+HTL0054,Ocean View Villas,Medium-Range,Arugam Bay,6.82559,81.84781,3,7000-15000,Airport Pickup;Room Service,Superior;Twin;Family Suite,False,False,True,True,False,False,False,True,False,4.5
+HTL0055,Kandyan Boutique Stay,Upper Mid-Range,Arugam Bay,6.82807,81.82255,4,15000-28000,Tour Desk;Bicycle Rental;Laundry,Superior;Family Suite,True,False,True,True,True,True,True,True,False,4.6
+HTL0056,Golden Sands Boutique Stay,Upper Mid-Range,Arugam Bay,6.82657,81.84858,4,15000-28000,Bicycle Rental;Airport Pickup;Tour Desk,Family Suite;Standard;Superior,True,False,True,False,True,False,False,True,True,3.9
+HTL0057,Riverside Guesthouse,Medium-Range,Arugam Bay,6.84661,81.83692,3,7000-15000,Room Service;Airport Pickup,Twin;Deluxe;Family Suite,True,False,True,True,True,True,True,True,True,3.7
+HTL0058,Tea Valley Residency,Medium-Range,Trincomalee,8.58175,81.23029,3,7000-15000,Room Service;Airport Pickup,Standard;Triple,True,False,True,False,True,True,False,True,False,3.6
+HTL0059,Ceylon Residency,Medium-Range,Trincomalee,8.5831,81.22786,2,3500-7000,Room Service;Tour Desk,Superior;Family Suite;Twin,False,True,True,True,True,True,False,True,True,3.7
+HTL0060,Lakeview Boutique Stay,Medium-Range,Trincomalee,8.58497,81.21028,3,7000-15000,Airport Pickup;Currency Exchange;Laundry,Superior;Deluxe;Standard,True,False,False,True,False,False,True,True,True,4.1
+HTL0061,Misty Mountain Villas,Upper Mid-Range,Trincomalee,8.58591,81.20726,4,15000-28000,Currency Exchange;Airport Pickup;Bicycle Rental;Laundry,Twin;Family Suite;Deluxe,True,True,False,True,True,True,False,True,True,3.6
+HTL0062,Sapphire Hotel,Upper Mid-Range,Trincomalee,8.5973,81.21531,4,15000-28000,Laundry;Airport Pickup;Bicycle Rental,Twin;Superior;Deluxe;Triple,True,False,True,False,True,False,False,True,False,3.7
+HTL0063,Ocean View Hotel,Medium-Range,Trincomalee,8.57669,81.23118,3,7000-15000,Tour Desk;Laundry,Triple;Family Suite;Superior,False,False,True,False,True,False,True,True,True,4.7
+HTL0064,Emerald Boutique Stay,Medium-Range,Trincomalee,8.58276,81.21694,3,7000-15000,Currency Exchange;Tour Desk;Laundry;Room Service,Triple;Family Suite,True,False,True,True,True,False,True,True,True,4.0
+HTL0065,Emerald Resort,Medium-Range,Nilaveli,8.71226,81.19497,3,7000-15000,Bicycle Rental;Tour Desk;Laundry;Airport Pickup,Family Suite;Triple;Deluxe;Superior,False,True,False,False,True,False,False,True,False,3.8
+HTL0066,Kandyan Retreat,Medium-Range,Nilaveli,8.68068,81.20759,3,7000-15000,Airport Pickup;Bicycle Rental,Standard;Twin;Deluxe;Triple,True,False,True,False,True,True,True,True,False,4.4
+HTL0067,Amber Boutique Stay,Medium-Range,Nilaveli,8.70111,81.1834,3,7000-15000,Room Service;Laundry,Twin;Standard;Triple;Superior,False,False,True,False,False,True,False,True,False,4.5
+HTL0068,Golden Sands Resort,Upper Mid-Range,Nilaveli,8.68157,81.20176,4,15000-28000,Room Service;Bicycle Rental;Airport Pickup;Currency Exchange,Family Suite;Standard,True,True,True,True,False,False,True,True,True,4.2
+HTL0069,Hillcrest Guesthouse,Medium-Range,Nilaveli,8.7008,81.19134,3,7000-15000,Airport Pickup;Bicycle Rental;Room Service;Tour Desk,Twin;Superior;Standard,True,False,False,False,False,False,True,True,False,4.8
+HTL0070,Golden Sands Retreat,Medium-Range,Nilaveli,8.71176,81.20154,3,7000-15000,Room Service;Currency Exchange;Tour Desk;Bicycle Rental,Twin;Family Suite;Deluxe,False,False,True,False,True,False,False,True,True,3.6
+HTL0071,Breeze Resort,Upper Mid-Range,Pasikuda,7.91307,81.55447,4,15000-28000,Laundry;Room Service;Airport Pickup;Currency Exchange,Deluxe;Family Suite,True,False,False,True,True,True,False,True,True,3.8
+HTL0072,Sapphire Inn,Medium-Range,Pasikuda,7.91694,81.57176,3,7000-15000,Room Service;Currency Exchange,Triple;Superior,False,False,False,True,False,False,False,True,True,4.2
+HTL0073,Sapphire Hotel,Upper Mid-Range,Pasikuda,7.90834,81.5648,4,15000-28000,Currency Exchange;Room Service;Airport Pickup;Bicycle Rental,Superior;Standard;Triple;Deluxe,True,False,True,True,True,False,True,True,False,4.5
+HTL0074,Coral Bay Resort,Medium-Range,Pasikuda,7.9375,81.57707,3,7000-15000,Bicycle Rental;Currency Exchange;Laundry,Triple;Deluxe;Twin,True,False,True,True,True,False,False,True,True,3.8
+HTL0075,Sapphire Resort,Medium-Range,Jaffna,9.65518,80.03835,2,3500-7000,Tour Desk;Room Service;Airport Pickup;Laundry,Superior;Deluxe;Triple;Twin,False,False,True,False,False,False,True,True,False,4.3
+HTL0076,Heritage Inn,Medium-Range,Jaffna,9.64593,80.03936,3,7000-15000,Room Service;Tour Desk,Twin;Triple;Standard,True,False,True,False,True,True,False,True,True,4.3
+HTL0077,Coral Bay Villas,Medium-Range,Jaffna,9.6466,80.02139,2,3500-7000,Bicycle Rental;Tour Desk;Laundry,Standard;Deluxe;Triple,False,False,True,True,True,False,True,True,True,4.7
+HTL0078,Coral Bay Resort,Upper Mid-Range,Jaffna,9.67339,80.0115,4,15000-28000,Currency Exchange;Airport Pickup;Room Service,Superior;Standard;Family Suite,True,False,True,False,False,False,True,True,False,4.4
+HTL0079,Sapphire Resort,Medium-Range,Jaffna,9.65067,80.03439,2,3500-7000,Laundry;Airport Pickup;Room Service,Twin;Triple,True,True,True,True,True,False,False,True,False,4.6
+HTL0080,Palm Grove Resort,Medium-Range,Jaffna,9.6703,80.03115,3,7000-15000,Currency Exchange;Tour Desk;Laundry,Triple;Standard;Family Suite,True,True,True,True,False,False,True,True,True,3.9
+HTL0081,Riverside Villas,Medium-Range,Anuradhapura,8.31916,80.40541,3,7000-15000,Room Service;Currency Exchange,Twin;Family Suite;Deluxe,False,False,True,False,True,True,False,True,True,3.8
+HTL0082,Ocean View Hotel,Upper Mid-Range,Anuradhapura,8.30147,80.39753,4,15000-28000,Tour Desk;Bicycle Rental;Laundry;Currency Exchange,Triple;Deluxe,True,False,False,False,True,False,True,True,True,4.4
+HTL0083,Lakeview Villas,Medium-Range,Anuradhapura,8.29866,80.42004,3,7000-15000,Currency Exchange;Bicycle Rental;Laundry,Deluxe;Triple;Twin,True,True,False,True,True,False,True,True,False,3.6
+HTL0084,Kandyan Guesthouse,Medium-Range,Anuradhapura,8.31474,80.39973,3,7000-15000,Tour Desk;Room Service;Laundry,Standard;Deluxe,True,True,False,False,False,False,True,True,False,3.9
+HTL0085,Golden Sands Hotel,Medium-Range,Anuradhapura,8.30988,80.42159,3,7000-15000,Tour Desk;Laundry;Currency Exchange;Room Service,Family Suite;Deluxe;Superior;Triple,True,False,True,True,True,True,False,True,True,4.7
+HTL0086,Heritage Inn,Upper Mid-Range,Anuradhapura,8.29753,80.40715,4,15000-28000,Airport Pickup;Laundry,Triple;Superior;Family Suite,True,False,True,False,True,False,False,True,False,4.0
+HTL0087,Emerald Residency,Medium-Range,Polonnaruwa,7.94054,81.02326,3,7000-15000,Laundry;Bicycle Rental,Superior;Standard;Twin;Family Suite,False,True,True,False,True,False,False,True,True,4.2
+HTL0088,Breeze Resort,Medium-Range,Polonnaruwa,7.92102,81.03368,3,7000-15000,Bicycle Rental;Laundry;Tour Desk;Room Service,Standard;Triple;Twin,True,False,True,False,True,False,True,True,True,4.1
+HTL0089,Lakeview Residency,Upper Mid-Range,Polonnaruwa,7.95758,81.02141,4,15000-28000,Room Service;Currency Exchange,Twin;Deluxe;Standard;Superior,True,False,False,False,True,False,False,True,False,4.5
+HTL0090,Hillcrest Guesthouse,Medium-Range,Polonnaruwa,7.94817,81.0357,3,7000-15000,Tour Desk;Airport Pickup;Laundry;Currency Exchange,Twin;Deluxe;Triple;Standard,True,True,True,False,True,False,False,True,True,4.4
+HTL0091,Lakeview Resort,Upper Mid-Range,Sigiriya,7.96529,80.7464,4,15000-28000,Room Service;Airport Pickup;Tour Desk;Laundry,Triple;Standard;Superior,True,False,False,False,True,False,False,True,True,4.3
+HTL0092,Jungle Retreat Boutique Stay,Medium-Range,Sigiriya,7.96005,80.76457,2,3500-7000,Currency Exchange;Bicycle Rental;Laundry;Airport Pickup,Deluxe;Standard,False,False,True,True,True,False,False,True,True,4.7
+HTL0093,Kandyan Villas,Medium-Range,Sigiriya,7.95397,80.76976,2,3500-7000,Currency Exchange;Room Service,Twin;Triple;Deluxe;Superior,False,False,True,True,True,False,False,True,True,4.6
+HTL0094,Jungle Retreat Hotel,Upper Mid-Range,Sigiriya,7.97437,80.77732,4,15000-28000,Tour Desk;Laundry;Airport Pickup,Family Suite;Twin;Superior;Triple,True,False,False,True,True,False,True,True,True,4.5
+HTL0095,Misty Mountain Boutique Stay,Medium-Range,Dambulla,7.86553,80.63623,3,7000-15000,Bicycle Rental;Currency Exchange;Room Service;Airport Pickup,Triple;Superior;Twin;Deluxe,True,False,False,False,True,True,True,True,True,4.2
+HTL0096,Lakeview Guesthouse,Upper Mid-Range,Dambulla,7.88689,80.66526,4,15000-28000,Airport Pickup;Room Service;Bicycle Rental,Twin;Deluxe;Standard;Family Suite,True,False,True,True,True,False,False,True,True,3.7
+HTL0097,Riverside Resort,Medium-Range,Dambulla,7.85249,80.66853,3,7000-15000,Laundry;Room Service,Twin;Superior;Triple,True,False,True,True,False,False,False,True,True,4.5
+HTL0098,Serendib Boutique Stay,Medium-Range,Dambulla,7.8823,80.65245,3,7000-15000,Currency Exchange;Room Service;Airport Pickup;Tour Desk,Twin;Family Suite;Triple;Standard,True,False,True,False,True,False,True,True,False,4.3
+HTL0099,Palm Grove Boutique Stay,Medium-Range,Dambulla,7.87115,80.64766,2,3500-7000,Room Service;Airport Pickup;Currency Exchange;Laundry,Superior;Deluxe,True,False,True,True,False,False,True,True,True,4.0
+HTL0100,Lakeview Hotel,Medium-Range,Dambulla,7.84969,80.64511,2,3500-7000,Bicycle Rental;Airport Pickup;Tour Desk,Deluxe;Twin;Family Suite;Triple,False,False,True,True,True,False,True,True,True,4.5
+HTL0101,Spice Garden Hotel,Medium-Range,Kandy,7.30271,80.61389,3,7000-15000,Room Service;Airport Pickup,Triple;Standard;Family Suite;Deluxe,True,True,False,False,True,False,False,True,False,4.7
+HTL0102,Lakeview Boutique Stay,Medium-Range,Kandy,7.28394,80.62963,3,7000-15000,Bicycle Rental;Room Service;Tour Desk,Standard;Family Suite;Deluxe;Twin,True,True,True,True,True,False,False,True,False,4.0
+HTL0103,Coral Bay Inn,Medium-Range,Kandy,7.2921,80.65049,2,3500-7000,Airport Pickup;Room Service,Family Suite;Triple;Superior;Standard,True,True,True,True,True,False,True,True,True,4.1
+HTL0104,Breeze Residency,Medium-Range,Kandy,7.28445,80.62758,2,3500-7000,Room Service;Currency Exchange;Bicycle Rental;Airport Pickup,Twin;Triple;Standard;Deluxe,False,False,True,False,True,False,False,True,False,4.4
+HTL0105,Amber Inn,Upper Mid-Range,Kandy,7.3001,80.63179,4,15000-28000,Laundry;Bicycle Rental,Family Suite;Superior;Deluxe,False,False,True,False,True,True,True,True,True,3.7
+HTL0106,Hillcrest Boutique Stay,Medium-Range,Kandy,7.27958,80.6318,3,7000-15000,Bicycle Rental;Currency Exchange;Laundry,Standard;Superior;Twin;Deluxe,False,True,True,False,True,False,False,True,True,4.3
+HTL0107,Amber Guesthouse,Medium-Range,Kandy,7.27623,80.62076,3,7000-15000,Room Service;Laundry,Triple;Superior;Twin;Family Suite,True,False,True,True,False,False,False,True,True,4.3
+HTL0108,Palm Grove Residency,Medium-Range,Nuwara Eliya,6.94963,80.78586,3,7000-15000,Room Service;Tour Desk,Triple;Standard,False,False,True,False,False,False,True,True,True,3.9
+HTL0109,Sapphire Resort,Medium-Range,Nuwara Eliya,6.96629,80.7836,2,3500-7000,Currency Exchange;Laundry,Triple;Family Suite;Superior,False,False,True,True,False,False,False,True,False,4.6
+HTL0110,Kandyan Retreat,Medium-Range,Nuwara Eliya,6.95292,80.79439,3,7000-15000,Bicycle Rental;Airport Pickup,Triple;Superior;Deluxe;Twin,True,False,False,True,True,False,False,True,True,4.6
+HTL0111,Heritage Guesthouse,Upper Mid-Range,Nuwara Eliya,6.93022,80.79564,4,15000-28000,Bicycle Rental;Tour Desk;Room Service;Currency Exchange,Superior;Twin;Triple,False,False,False,True,True,True,True,True,False,4.1
+HTL0112,Kandyan Villas,Upper Mid-Range,Nuwara Eliya,6.93682,80.80754,4,15000-28000,Currency Exchange;Laundry;Bicycle Rental,Standard;Twin,True,False,False,False,True,True,True,True,False,4.6
+HTL0113,Breeze Guesthouse,Upper Mid-Range,Nuwara Eliya,6.93565,80.78568,4,15000-28000,Laundry;Tour Desk;Bicycle Rental;Room Service,Superior;Family Suite;Deluxe,True,False,False,True,False,False,True,True,False,4.2
+HTL0114,Jungle Retreat Retreat,Medium-Range,Nuwara Eliya,6.93311,80.80897,3,7000-15000,Airport Pickup;Bicycle Rental,Twin;Family Suite;Standard,False,False,False,True,True,False,False,True,True,4.2
+HTL0115,Cinnamon Boutique Stay,Medium-Range,Ella,6.86679,81.05042,3,7000-15000,Airport Pickup;Room Service;Currency Exchange;Laundry,Triple;Superior;Family Suite,True,False,True,False,True,True,False,True,False,4.5
+HTL0116,Amber Villas,Medium-Range,Ella,6.84938,81.0566,3,7000-15000,Airport Pickup;Room Service;Currency Exchange;Laundry,Standard;Deluxe;Twin,True,False,True,False,True,False,True,True,False,3.7
+HTL0117,Sapphire Villas,Medium-Range,Ella,6.8551,81.06252,2,3500-7000,Tour Desk;Room Service;Laundry;Currency Exchange,Deluxe;Superior;Twin;Family Suite,True,False,True,True,False,True,False,True,True,4.5
+HTL0118,Emerald Villas,Medium-Range,Ella,6.85491,81.03423,3,7000-15000,Bicycle Rental;Room Service,Twin;Family Suite,True,True,True,False,True,False,False,True,True,4.5
+HTL0119,Riverside Residency,Medium-Range,Haputale,6.74776,80.95528,3,7000-15000,Laundry;Bicycle Rental;Tour Desk,Family Suite;Superior,True,False,False,True,True,False,False,True,True,4.3
+HTL0120,Tea Valley Retreat,Medium-Range,Haputale,6.76889,80.93903,3,7000-15000,Room Service;Airport Pickup;Currency Exchange,Triple;Superior;Twin;Family Suite,False,False,False,True,False,False,True,True,True,4.3
+HTL0121,Cinnamon Resort,Medium-Range,Haputale,6.77732,80.95453,3,7000-15000,Airport Pickup;Bicycle Rental;Currency Exchange,Superior;Family Suite;Deluxe;Triple,True,False,True,True,True,False,True,True,True,4.7
+HTL0122,Lakeview Hotel,Medium-Range,Haputale,6.76728,80.95403,3,7000-15000,Airport Pickup;Currency Exchange;Laundry;Tour Desk,Twin;Triple;Deluxe;Standard,False,False,True,False,True,False,True,True,False,4.1
+HTL0123,Kandyan Retreat,Upper Mid-Range,Haputale,6.76233,80.95879,4,15000-28000,Laundry;Airport Pickup;Room Service,Superior;Twin,True,True,True,False,True,False,True,True,True,4.8
+HTL0124,Hillcrest Residency,Medium-Range,Badulla,6.97961,81.04228,3,7000-15000,Laundry;Bicycle Rental,Deluxe;Triple;Standard,True,False,True,True,True,True,False,True,True,3.6
+HTL0125,Ceylon Resort,Medium-Range,Badulla,7.00787,81.07284,3,7000-15000,Tour Desk;Room Service;Laundry;Bicycle Rental,Superior;Triple;Standard,False,False,True,False,True,False,True,True,False,3.9
+HTL0126,Amber Hotel,Medium-Range,Badulla,6.98833,81.04583,3,7000-15000,Bicycle Rental;Room Service;Currency Exchange;Tour Desk,Superior;Standard;Triple,True,False,True,False,True,False,True,True,True,4.3
+HTL0127,Lakeview Boutique Stay,Upper Mid-Range,Badulla,6.99916,81.05135,4,15000-28000,Tour Desk;Airport Pickup;Room Service;Laundry,Twin;Superior,False,False,True,True,True,True,True,True,True,4.1
+HTL0128,Coral Bay Residency,Upper Mid-Range,Badulla,6.97442,81.04125,4,15000-28000,Tour Desk;Airport Pickup;Bicycle Rental;Laundry,Family Suite;Standard,True,True,True,False,False,False,True,True,False,4.3
+HTL0129,Ocean View Residency,Medium-Range,Bandarawela,6.84054,80.99406,2,3500-7000,Airport Pickup;Tour Desk;Currency Exchange;Bicycle Rental,Twin;Deluxe;Standard;Superior,False,True,True,True,True,False,True,True,False,3.7
+HTL0130,Palm Grove Residency,Upper Mid-Range,Bandarawela,6.81298,80.97658,4,15000-28000,Bicycle Rental;Laundry;Airport Pickup;Tour Desk,Family Suite;Superior;Twin,True,False,True,True,True,False,True,True,True,3.7
+HTL0131,Kandyan Villas,Medium-Range,Bandarawela,6.82114,80.99458,3,7000-15000,Room Service;Bicycle Rental;Laundry;Tour Desk,Triple;Standard,True,True,False,False,True,True,False,True,True,3.6
+HTL0132,Cinnamon Boutique Stay,Medium-Range,Bandarawela,6.81269,80.97186,2,3500-7000,Currency Exchange;Tour Desk;Laundry,Deluxe;Family Suite,False,False,True,True,True,False,True,True,False,3.8
+HTL0133,Cinnamon Boutique Stay,Medium-Range,Horton Plains,6.8141,80.79174,3,7000-15000,Tour Desk;Airport Pickup;Laundry,Standard;Triple,True,False,False,True,True,False,True,True,True,3.7
+HTL0134,Ocean View Residency,Medium-Range,Horton Plains,6.80821,80.79413,2,3500-7000,Laundry;Currency Exchange;Airport Pickup,Twin;Family Suite,True,False,True,False,True,False,False,True,True,3.7
+HTL0135,Jungle Retreat Villas,Medium-Range,Horton Plains,6.78608,80.79433,2,3500-7000,Airport Pickup;Tour Desk,Standard;Twin;Deluxe;Family Suite,True,False,True,True,False,False,False,True,True,4.5
+HTL0136,Palm Grove Inn,Medium-Range,Horton Plains,6.81099,80.81883,3,7000-15000,Tour Desk;Laundry;Currency Exchange;Airport Pickup,Superior;Triple,True,True,True,True,True,False,False,True,True,4.1
+HTL0137,Lakeview Retreat,Medium-Range,Horton Plains,6.81531,80.80049,2,3500-7000,Laundry;Room Service;Currency Exchange,Twin;Triple,True,False,True,True,True,False,False,True,True,4.5
+HTL0138,Coral Bay Villas,Medium-Range,Horton Plains,6.80882,80.7928,3,7000-15000,Bicycle Rental;Laundry;Currency Exchange;Airport Pickup,Triple;Superior;Deluxe,False,False,True,False,True,False,False,True,False,4.6
+HTL0139,Kandyan Inn,Medium-Range,Horton Plains,6.79383,80.82045,3,7000-15000,Laundry;Bicycle Rental;Airport Pickup;Currency Exchange,Standard;Superior,False,True,True,False,True,False,True,True,True,4.2
+HTL0140,Ceylon Guesthouse,Medium-Range,Yala,6.35302,81.50192,3,7000-15000,Laundry;Room Service,Deluxe;Standard;Triple,True,False,True,False,False,False,True,True,True,4.2
+HTL0141,Riverside Villas,Medium-Range,Yala,6.36082,81.49956,2,3500-7000,Currency Exchange;Tour Desk;Airport Pickup,Standard;Superior;Family Suite;Triple,True,False,True,False,False,False,True,True,False,3.7
+HTL0142,Serendib Retreat,Upper Mid-Range,Yala,6.35976,81.52182,4,15000-28000,Airport Pickup;Tour Desk,Superior;Triple;Standard,True,False,True,True,False,False,True,True,True,4.8
+HTL0143,Palm Grove Residency,Medium-Range,Yala,6.36936,81.53421,3,7000-15000,Bicycle Rental;Laundry;Currency Exchange;Tour Desk,Family Suite;Triple;Superior,True,True,True,False,True,False,False,True,False,4.2
+HTL0144,Jungle Retreat Boutique Stay,Medium-Range,Udawalawe,6.4535,80.88267,3,7000-15000,Bicycle Rental;Room Service;Airport Pickup,Superior;Standard,True,False,True,False,True,True,True,True,True,3.7
+HTL0145,Ocean View Inn,Medium-Range,Udawalawe,6.43118,80.88419,2,3500-7000,Currency Exchange;Airport Pickup;Room Service;Laundry,Triple;Deluxe;Superior;Twin,True,False,False,True,True,True,True,True,True,4.6
+HTL0146,Spice Garden Retreat,Medium-Range,Udawalawe,6.44441,80.87972,3,7000-15000,Bicycle Rental;Room Service;Currency Exchange,Triple;Twin;Superior,True,False,False,True,True,True,False,True,True,4.2
+HTL0147,Serendib Villas,Upper Mid-Range,Udawalawe,6.44577,80.88538,4,15000-28000,Room Service;Tour Desk;Laundry,Deluxe;Triple;Family Suite;Standard,True,False,True,True,True,True,False,True,False,3.8
+HTL0148,Lakeview Resort,Medium-Range,Wilpattu,8.46138,80.04545,3,7000-15000,Room Service;Currency Exchange;Laundry;Tour Desk,Triple;Deluxe;Family Suite,True,True,True,False,True,False,False,True,True,3.6
+HTL0149,Spice Garden Retreat,Medium-Range,Wilpattu,8.45108,80.06594,3,7000-15000,Currency Exchange;Room Service;Tour Desk;Laundry,Twin;Deluxe;Superior;Triple,False,True,False,False,True,True,True,True,True,3.6
+HTL0150,Heritage Residency,Medium-Range,Wilpattu,8.46984,80.0336,3,7000-15000,Airport Pickup;Room Service;Currency Exchange,Twin;Deluxe;Triple;Superior,True,True,True,False,False,False,True,True,False,4.1
+HTL0151,Breeze Resort,Medium-Range,Wilpattu,8.47404,80.0475,3,7000-15000,Room Service;Tour Desk;Laundry;Currency Exchange,Family Suite;Superior;Twin,True,False,True,False,True,False,True,True,True,4.5
+HTL0152,Kandyan Residency,Medium-Range,Wilpattu,8.47508,80.05999,3,7000-15000,Laundry;Tour Desk;Bicycle Rental,Triple;Twin,True,False,True,False,True,False,False,True,True,4.7
+HTL0153,Riverside Hotel,Medium-Range,Wilpattu,8.45631,80.0289,3,7000-15000,Tour Desk;Room Service,Deluxe;Triple;Superior,False,False,True,True,True,False,False,True,True,4.6
+HTL0154,Coral Bay Residency,Upper Mid-Range,Sinharaja,6.39715,80.49467,4,15000-28000,Currency Exchange;Tour Desk;Laundry;Airport Pickup,Deluxe;Family Suite,True,False,True,False,True,True,False,True,False,4.4
+HTL0155,Tea Valley Residency,Medium-Range,Sinharaja,6.41174,80.48332,2,3500-7000,Bicycle Rental;Room Service,Superior;Triple;Twin;Deluxe,False,False,False,True,True,False,True,True,True,3.8
+HTL0156,Misty Mountain Residency,Medium-Range,Sinharaja,6.39197,80.5064,2,3500-7000,Laundry;Room Service;Currency Exchange;Airport Pickup,Family Suite;Superior;Twin,True,False,True,True,False,True,True,True,True,4.3
+HTL0157,Misty Mountain Retreat,Medium-Range,Sinharaja,6.42578,80.49403,2,3500-7000,Room Service;Currency Exchange;Bicycle Rental;Airport Pickup,Triple;Family Suite;Deluxe;Standard,True,False,True,False,True,False,True,True,True,3.9
+HTL0158,Lakeview Hotel,Medium-Range,Sinharaja,6.39327,80.48389,3,7000-15000,Tour Desk;Airport Pickup;Bicycle Rental,Standard;Superior,True,False,False,False,True,False,False,True,True,4.5
+HTL0159,Palm Grove Inn,Medium-Range,Sinharaja,6.38714,80.50957,2,3500-7000,Currency Exchange;Laundry,Deluxe;Family Suite;Twin;Standard,True,True,True,True,True,True,False,True,True,3.7
+HTL0160,Spice Garden Resort,Medium-Range,Kitulgala,6.97551,80.42286,2,3500-7000,Airport Pickup;Room Service;Currency Exchange,Family Suite;Standard,True,True,False,True,False,True,True,True,False,4.0
+HTL0161,Tea Valley Retreat,Medium-Range,Kitulgala,6.98176,80.42197,2,3500-7000,Laundry;Bicycle Rental;Currency Exchange,Triple;Standard;Twin;Family Suite,True,False,False,True,True,True,True,True,False,3.7
+HTL0162,Spice Garden Residency,Medium-Range,Kitulgala,6.99686,80.43299,3,7000-15000,Currency Exchange;Bicycle Rental;Laundry,Twin;Standard;Deluxe,True,False,True,True,False,True,False,True,True,4.5
+HTL0163,Emerald Hotel,Medium-Range,Kitulgala,6.97906,80.40024,3,7000-15000,Laundry;Tour Desk;Room Service;Bicycle Rental,Triple;Standard;Twin,True,False,True,False,True,False,False,True,False,4.8
+HTL0164,Kandyan Boutique Stay,Medium-Range,Belihuloya,6.65218,80.7827,3,7000-15000,Laundry;Airport Pickup;Tour Desk,Family Suite;Deluxe;Standard;Twin,True,True,True,False,False,False,True,True,True,3.8
+HTL0165,Sapphire Hotel,Medium-Range,Belihuloya,6.68166,80.7706,3,7000-15000,Laundry;Airport Pickup;Room Service;Bicycle Rental,Deluxe;Triple;Superior,True,False,True,False,True,False,False,True,False,4.7
+HTL0166,Breeze Guesthouse,Medium-Range,Belihuloya,6.67072,80.7733,3,7000-15000,Bicycle Rental;Room Service;Laundry,Standard;Twin;Family Suite,True,False,True,True,True,True,True,True,True,4.2
+HTL0167,Hillcrest Guesthouse,Medium-Range,Belihuloya,6.65371,80.78328,2,3500-7000,Currency Exchange;Room Service;Laundry;Tour Desk,Triple;Standard;Twin;Family Suite,False,False,True,True,True,False,False,True,True,4.2
+HTL0168,Jungle Retreat Resort,Medium-Range,Belihuloya,6.66345,80.76203,3,7000-15000,Tour Desk;Airport Pickup,Superior;Family Suite;Twin,True,False,True,True,True,False,False,True,False,3.8
+HTL0169,Coral Bay Guesthouse,Medium-Range,Belihuloya,6.66746,80.74858,3,7000-15000,Airport Pickup;Bicycle Rental;Tour Desk,Triple;Twin;Superior;Deluxe,False,False,False,True,True,False,False,True,False,4.8
+HTL0170,Golden Sands Boutique Stay,Medium-Range,Belihuloya,6.65335,80.77622,3,7000-15000,Airport Pickup;Currency Exchange;Bicycle Rental,Family Suite;Twin,False,True,False,False,True,True,False,True,True,4.8
+HTL0171,Heritage Inn,Medium-Range,Adam's Peak,6.79291,80.50353,3,7000-15000,Currency Exchange;Room Service,Standard;Twin;Family Suite;Triple,True,False,True,False,True,False,False,True,False,4.2
+HTL0172,Ceylon Residency,Medium-Range,Adam's Peak,6.79941,80.49497,3,7000-15000,Airport Pickup;Room Service;Tour Desk;Bicycle Rental,Family Suite;Triple;Standard,True,True,False,True,True,False,False,True,True,4.3
+HTL0173,Kandyan Inn,Medium-Range,Adam's Peak,6.80115,80.49363,3,7000-15000,Currency Exchange;Airport Pickup;Laundry,Family Suite;Standard;Twin,False,False,True,True,False,False,True,True,False,4.0
+HTL0174,Spice Garden Residency,Medium-Range,Adam's Peak,6.81836,80.49128,2,3500-7000,Laundry;Room Service;Airport Pickup,Family Suite;Triple;Twin;Deluxe,False,False,True,False,True,False,False,True,False,4.5
+HTL0175,Ceylon Villas,Medium-Range,Adam's Peak,6.81226,80.49844,2,3500-7000,Tour Desk;Laundry;Currency Exchange;Bicycle Rental,Triple;Twin;Superior;Family Suite,False,True,False,True,True,False,True,True,True,3.8
+HTL0176,Coral Bay Guesthouse,Medium-Range,Adam's Peak,6.81615,80.51687,3,7000-15000,Room Service;Airport Pickup;Laundry,Family Suite;Twin;Deluxe,True,False,True,True,True,True,True,True,True,3.9
+HTL0177,Emerald Residency,Upper Mid-Range,Adam's Peak,6.8189,80.488,4,15000-28000,Tour Desk;Currency Exchange;Airport Pickup;Bicycle Rental,Family Suite;Deluxe,True,False,True,True,False,True,False,True,True,3.7
+HTL0178,Coral Bay Hotel,Medium-Range,Matale,7.44875,80.61389,3,7000-15000,Room Service;Airport Pickup;Tour Desk,Deluxe;Twin;Standard;Family Suite,False,True,False,False,True,True,True,True,False,3.7
+HTL0179,Misty Mountain Guesthouse,Upper Mid-Range,Matale,7.4713,80.60546,4,15000-28000,Currency Exchange;Laundry;Tour Desk;Airport Pickup,Standard;Deluxe,True,False,True,False,True,False,True,True,True,4.2
+HTL0180,Palm Grove Retreat,Medium-Range,Matale,7.46735,80.62727,3,7000-15000,Tour Desk;Currency Exchange;Laundry;Bicycle Rental,Family Suite;Superior,False,False,True,True,False,False,True,True,False,4.4
+HTL0181,Heritage Boutique Stay,Upper Mid-Range,Matale,7.46087,80.63424,4,15000-28000,Tour Desk;Room Service;Bicycle Rental;Currency Exchange,Triple;Deluxe,True,False,True,False,True,False,True,True,True,4.0
+HTL0182,Misty Mountain Guesthouse,Upper Mid-Range,Ratnapura,6.66706,80.38421,4,15000-28000,Room Service;Airport Pickup,Superior;Twin;Family Suite,False,False,True,True,False,False,True,True,True,4.1
+HTL0183,Jungle Retreat Retreat,Medium-Range,Ratnapura,6.69193,80.40102,3,7000-15000,Currency Exchange;Airport Pickup;Bicycle Rental,Twin;Deluxe;Superior;Family Suite,True,True,True,True,False,False,False,True,False,3.7
+HTL0184,Spice Garden Villas,Medium-Range,Ratnapura,6.69034,80.39859,2,3500-7000,Currency Exchange;Tour Desk;Room Service;Laundry,Twin;Deluxe;Family Suite,True,False,True,True,True,False,False,True,True,4.1
+HTL0185,Sapphire Inn,Medium-Range,Ratnapura,6.67266,80.41396,3,7000-15000,Airport Pickup;Bicycle Rental,Triple;Deluxe;Standard;Twin,True,False,False,True,True,False,False,True,False,3.9
+HTL0186,Golden Sands Villas,Medium-Range,Ratnapura,6.69478,80.40899,2,3500-7000,Airport Pickup;Currency Exchange;Tour Desk;Laundry,Superior;Standard;Deluxe;Family Suite,True,False,True,False,False,False,False,True,True,4.1

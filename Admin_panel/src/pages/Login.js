@@ -4,6 +4,16 @@ import { auth } from "../firebase/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import './Login.css';
 
+// Central place to map each role to its dashboard route.
+// Add a new line here any time you add a new role/dashboard.
+const ROLE_ROUTES = {
+  'Hotel Administrator': '/admin',
+  'Front Desk Manager': '/frontdeskdas',
+  'Housekeeping Supervisor': '/housekeeping',
+  'Maintenance Manager': '/maintenance',
+  'Restaurant Manager': '/restaurant',
+};
+
 const Login = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
@@ -20,7 +30,7 @@ const Login = () => {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
-      
+
       localStorage.setItem('isAuthenticated', 'true');
       localStorage.setItem('userEmail', user.email);
       localStorage.setItem('userRole', role);
@@ -30,9 +40,11 @@ const Login = () => {
         role: role,
         name: user.displayName || 'Admin'
       }));
-      
-      navigate('/admin', { replace: true });
-      
+
+      // Route to the correct dashboard based on the selected role.
+      const destination = ROLE_ROUTES[role] || '/admin';
+      navigate(destination, { replace: true });
+
     } catch (err) {
       console.error('Login error:', err);
       if (err.code === 'auth/user-not-found') {
@@ -71,7 +83,7 @@ const Login = () => {
 
         <div className="login-card">
           <div className="login-header">
-            <h1 className="login-title">Admin Portal</h1>
+            <h1 className="login-title"> Admin Portal</h1>
             <p className="login-subtitle">Manage your hotel operations</p>
           </div>
 
@@ -134,8 +146,8 @@ const Login = () => {
               </div>
             </div>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="signin-button"
               disabled={loading}
             >
